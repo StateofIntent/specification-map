@@ -1,0 +1,81 @@
+# Specification Map
+
+A reasoning map of an adversarial inquiry into **how biological form, size and
+regeneration are specified** — and, more precisely, into where the thing that
+stores a dimension turned out not to be.
+
+**One page, no build step, no dependencies.** `site/index.html` is the whole
+site: hand-authored HTML with inline SVG, laid out by a small script at load
+time. Fonts come from Google Fonts; remove that one `<link>` and the page falls
+back to system faces and still works.
+
+## What the map says
+
+The search swept every level of the organism looking for a stored dimension. It
+found **executors at every level and a surveyor at none** — because a dimension
+is not an object that gets stored. It is what a process leaves behind when it
+stops, and it stops by running out.
+
+Three structural claims follow, and the map is organised around them:
+
+- **Exhaustion is not comparison.** A budget ends a process by being empty, not
+  by being checked against zero. There is no register, no reader, no comparator.
+- **A dimension is Σ(increment per event).** Each factor carries its own units
+  and is individually ignorant of the product, which is why no single factor is
+  a dial for the result.
+- **Window and gate are separable.** The developmental window and the
+  build-or-scar gate are different objects with different costs — one is guarded
+  hard, the other can be set deliberately in adult tissue.
+
+## How to read it
+
+| axis | meaning |
+|---|---|
+| vertical | the biological level an object actually lives at — external operator, organism, organ, tissue, cell, subcellular, molecular |
+| horizontal | the order the inquiry went in |
+| dashed edge | a correction rather than a step |
+
+Node colour is status: **eliminated**, **corrected**, **survives**, **open**.
+Click any node, or any row in the elimination sequence, for the question that was
+asked, what answered it, and whether the claim held.
+
+Most eliminations were **level errors** — a question asked at the wrong level of
+description, which is why the vertical axis is the one that carries the argument.
+
+## What "survives" means, and what it does not
+
+Statuses reflect the source document's own evidence bar. **`survives` means a
+claim withstood attempts to eliminate it, not that it is proven.** Several nodes
+are marked `open` precisely because the evidence is one result, one model
+organism, or one lineage. The product architecture in particular fits the cases
+it was built from, and insect imaginal discs are a live counterexample: given
+roughly twenty extra hours of growth they come out the same size.
+
+Built from a ~91,000-word adversarial synthesis held outside this repository.
+
+## Layout
+
+```
+site/index.html   the whole page — CSS tokens, node data (N), edges (E), layout script
+site/.nojekyll    serve the bytes as committed; no Jekyll rewriting
+.github/workflows/pages.yml
+```
+
+The page follows the viewer's theme: tokens are defined for light on `:root`,
+redefined under `prefers-color-scheme: dark`, and again under
+`[data-theme="dark"]` so an explicit choice wins either way.
+
+## Deploying
+
+Pushing to `main` with a change under `site/` deploys. Pages has to be switched
+to workflow mode once:
+
+```
+gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow
+```
+
+## Licence
+
+Not yet chosen. The code and the prose may want different ones — a permissive
+licence for the page, something like CC BY for the research content. Until this
+says otherwise, no licence is granted.

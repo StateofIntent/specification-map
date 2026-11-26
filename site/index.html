@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  Specification Map — the whole page, with no build step and no dependencies.
+
+  A reasoning map of an adversarial inquiry into how biological form, size and
+  regeneration are specified. Vertical position is the biological level an
+  object actually lives at; horizontal position is the order the inquiry went
+  in. The claim the map makes is an absence: executors at every level, and a
+  surveyor at none.
+
+  Structure:
+    - CSS tokens in :root, redefined for dark in two blocks (prefers-color-scheme
+      and [data-theme]) so the page follows either an OS setting or an explicit choice.
+    - N[]    node data: id, column (inquiry order), level (0 external .. 6 molecular),
+             row within the level band, status, label, and the annotation text.
+    - E[]    directed edges as [from, to]; DASH marks the ones drawn as corrections.
+    - Layout is computed, not hand-placed: band heights derive from the maximum row
+      index present in each level, so bands grow to fit whatever they hold.
+
+  No build step and no dependencies. Fonts load from Google Fonts; everything else
+  is inline. Remove the <link> and the stack falls back to system faces.
+-->
+<style>
+  :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0;font:14px system-ui,-apple-system,sans-serif}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Specification Map — how biological form, size and regeneration are specified</title>
+<meta name="description" content="A reasoning map of an adversarial inquiry into biological specification: 34 nodes across seven levels, tracing where a stored dimension was looked for and why it was never found. The dimension is not stored, read or compared — it is what a process leaves behind when it runs out.">
+<meta name="author" content="StateofIntent">
+<meta property="og:title" content="Specification Map">
+<meta property="og:description" content="Executors at every level, a surveyor at none. 34 nodes, 7 biological levels, and the elimination sequence that got there.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23F7F5F2%27/%3E%3Cg stroke=%27%234A3C86%27 stroke-width=%272.4%27 fill=%27none%27%3E%3Cpath d=%27M5 9h22M5 16h22M5 23h22%27 opacity=%27.35%27/%3E%3C/g%3E%3Ccircle cx=%2710%27 cy=%279%27 r=%273%27 fill=%27%23B4485F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%273%27 fill=%27%239A6514%27/%3E%3Ccircle cx=%2723%27 cy=%2723%27 r=%273%27 fill=%27%231F6F62%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: stratigraphic bands — biological level on the vertical, inquiry order on the horizontal.
+   Palette from histology: haematoxylin ink, eosin rose for eliminated paths, verdigris for what survives. */
+:root{
+  --paper:#F7F5F2; --paper-2:#EFEBE6; --band:#E8E3DC;
+  --ink:#241F33; --ink-2:#5A5370; --rule:#CFC7BC;
+  --haem:#4A3C86; --eosin:#B4485F; --verdigris:#1F6F62; --amber:#9A6514;
+  --font-d:"Spectral",Georgia,serif;
+  --font-b:"IBM Plex Sans",system-ui,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EDE9F2; --ink-2:#A39DB5; --rule:#3A3548;
+  --haem:#A89BE0; --eosin:#E8899C; --verdigris:#5FC4B0; --amber:#D9A24B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EDE9F2; --ink-2:#A39DB5; --rule:#3A3548;
+  --haem:#A89BE0; --eosin:#E8899C; --verdigris:#5FC4B0; --amber:#D9A24B; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--font-b);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+
+header{padding-block:2.6rem 1.6rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--font-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+h1{font-family:var(--font-d);font-size:clamp(1.9rem,5vw,2.9rem);font-weight:600;line-height:1.1;margin:.5rem 0 0;text-wrap:balance;letter-spacing:-.01em}
+.thesis{font-family:var(--font-d);font-size:clamp(1rem,2.4vw,1.2rem);max-width:60ch;margin:1rem 0 0;color:var(--ink-2);font-style:italic}
+.meta{font-family:var(--font-m);font-size:.72rem;color:var(--ink-2);margin-top:1.1rem;display:flex;gap:1.2rem;flex-wrap:wrap}
+
+h2{font-family:var(--font-d);font-size:1.45rem;font-weight:600;margin:2.8rem 0 .3rem;letter-spacing:-.01em}
+h2+.sub{color:var(--ink-2);font-size:.92rem;max-width:68ch;margin:0 0 1.2rem}
+
+.legend{display:flex;gap:1.1rem;flex-wrap:wrap;font-family:var(--font-m);font-size:.72rem;margin:1.4rem 0 .8rem;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:.4rem}
+.sw{width:11px;height:11px;border-radius:2px;flex:none}
+
+.scroller{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--paper-2)}
+svg{display:block;min-width:2340px}
+.hint{font-family:var(--font-m);font-size:.7rem;color:var(--ink-2);margin:.5rem 0 0}
+
+.node rect{transition:opacity .12s}
+.node{cursor:pointer}
+.node:hover rect{stroke-width:2.4}
+.node text{pointer-events:none;font-family:var(--font-b);font-size:11.2px;font-weight:500}
+.lvl-label{font-family:var(--font-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;fill:var(--ink-2)}
+.col-label{font-family:var(--font-m);font-size:9.5px;fill:var(--ink-2)}
+.node.dim{opacity:.22}
+.edge.dim{opacity:.07}
+
+.panel{margin-top:1.3rem;border:1px solid var(--rule);border-left:3px solid var(--haem);border-radius:3px;background:var(--paper-2);padding:1.2rem 1.3rem;min-height:9.5rem}
+.panel .tag{font-family:var(--font-m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.panel h3{font-family:var(--font-d);font-size:1.22rem;font-weight:600;margin:.35rem 0 .1rem;letter-spacing:-.01em}
+.panel .where{font-family:var(--font-m);font-size:.72rem;color:var(--ink-2);margin-bottom:.7rem}
+.panel p{margin:.5rem 0;font-size:.93rem;max-width:72ch}
+.panel .ev{font-family:var(--font-m);font-size:.78rem;color:var(--ink-2);border-top:1px dashed var(--rule);margin-top:.9rem;padding-top:.7rem}
+
+ol.spine{list-style:none;counter-reset:s;padding:0;margin:1rem 0 0;display:grid;gap:.1rem}
+ol.spine li{counter-increment:s;display:grid;grid-template-columns:2.3rem 1fr;gap:.7rem;padding:.55rem .6rem;border-bottom:1px solid var(--rule);cursor:pointer;align-items:baseline}
+ol.spine li:hover{background:var(--paper-2)}
+ol.spine li::before{content:counter(s);font-family:var(--font-m);font-size:.72rem;color:var(--ink-2);text-align:right}
+ol.spine .q{font-weight:600;font-size:.93rem}
+ol.spine .a{font-size:.88rem;color:var(--ink-2)}
+ol.spine .a b{font-family:var(--font-m);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+
+.grid2{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));margin-top:1.1rem}
+.card{border:1px solid var(--rule);border-radius:3px;padding:1rem 1.05rem;background:var(--paper-2);min-width:0}
+.card h4{font-family:var(--font-m);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .45rem;font-weight:500}
+.card p{margin:0;font-size:.9rem}
+.card strong{color:var(--haem)}
+
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:1rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--font-m);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+td code{font-family:var(--font-m);font-size:.8rem}
+.tw{overflow-x:auto}
+
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-family:var(--font-m);font-size:.72rem;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Reasoning map · tissue growth, position and dimension</div>
+  <h1>Specification Map</h1>
+  <p class="thesis">The search swept every level of the organism looking for the thing that stores a dimension. It found executors at every level and a surveyor at none — because the dimension is not stored. It is what a process leaves behind when it runs out.</p>
+  <div class="meta">
+    <span>34 nodes · 7 levels</span>
+    <span>Worked example: the limb segment</span>
+    <span>Click any node for its reasoning</span>
+  </div>
+</header>
+
+<h2>The map</h2>
+<p class="sub">Vertical position is the biological level at which an object actually lives. Horizontal position is the order of the inquiry. Most eliminations were <em>level errors</em> — a question asked at a level where it was malformed, which became well-posed one level down.</p>
+
+<div class="legend">
+  <span><i class="sw" style="background:var(--eosin)"></i>eliminated</span>
+  <span><i class="sw" style="background:var(--amber)"></i>corrected</span>
+  <span><i class="sw" style="background:var(--verdigris)"></i>survives</span>
+  <span><i class="sw" style="background:var(--haem)"></i>open / live target</span>
+  <span><i class="sw" style="background:transparent;border:1px dashed var(--ink-2)"></i>dashed edge = correction</span>
+</div>
+
+<div class="scroller"><svg id="g" role="img" aria-label="Directed graph of the reasoning chain across seven biological levels"></svg></div>
+<p class="hint">Scroll the panel sideways to follow the inquiry. Tap a node, or a row in the sequence below.</p>
+
+<div class="panel" id="panel">
+  <div class="tag" style="color:var(--ink-2)">At rest</div>
+  <h3>Seven levels, one absence</h3>
+  <div class="where">organism → organ → tissue → cell → subcellular → molecular</div>
+  <p>Every band on this map holds something that <em>does</em> work: a crew that deposits matrix, a gate that decides what gets built, a budget that runs out, a vasculature that permits outgrowth, a chromatin state that remembers position. Not one band holds a stored dimension.</p>
+  <p>The two tissues used as worked examples are chosen because between them they cover the body's load-bearing classes and behave oppositely: in <strong>growth-plate cartilage</strong> the length term is a cell property, and in <strong>tendon</strong> it is the matrix. Skeletal muscle appears as the limiting tissue, and the mesenchymal lineage as the one cell type that is simultaneously the construction crew and the candidate surveyor.</p>
+  <p class="ev">Select a node to see what was asked, what answered it, and whether the claim survived.</p>
+</div>
+
+<h2>The elimination sequence</h2>
+<p class="sub">The spine of the map, in order. Each step removed one component of a control-system picture that turned out not to be there.</p>
+<ol class="spine" id="spine"></ol>
+
+<h2>Where the parts lie</h2>
+<p class="sub">The roles the inquiry was looking for, and what was found at each.</p>
+<div class="grid2">
+  <div class="card"><h4>Surveyor — specifies magnitude</h4><p><strong>Not found at any level.</strong> The mesenchymal lineage carries <em>position</em> in chromatin and transplants it. What transplants as magnitude is a <em>recipe</em> — progenitor count × cycle rate × time-to-differentiation — and no factor in it knows the product.</p></div>
+  <div class="card"><h4>Construction crew — deposits</h4><p><strong>Cell level, everywhere.</strong> Mesenchymal lineage for matrix, osteoclasts for removal, endothelium for vessels. All of it niche-imprinted: the crew <em>receives</em> positional identity from the tissue rather than carrying it.</p></div>
+  <div class="card"><h4>Gate — selects kind</h4><p><strong>Macrophage, cell level.</strong> Decides build versus scar. Controllable in adult tissue both mechanically and pharmacologically. Governs <em>kind</em> and says nothing about <em>how much</em>.</p></div>
+  <div class="card"><h4>Boundary — supplies the number</h4><p><strong>External, operator level.</strong> The one component the tissue never provides. Imposed mechanically, it routinely yields a third of a bone's length with no resistance from the bone itself.</p></div>
+  <div class="card"><h4>Vasculature — gates magnitude</h4><p><strong>Tissue level.</strong> Blocking it leaves identity intact and abolishes outgrowth. The exact mirror of the gate: magnitude without kind, where the gate is kind without magnitude.</p></div>
+  <div class="card"><h4>Innervation — permits proliferation</h4><p><strong>Tissue level, downstream of vasculature.</strong> Produced by the chain rather than parallel to it — and under imposed strain it is a casualty of the procedure rather than a product of it.</p></div>
+</div>
+
+<h2>The current model</h2>
+<p class="sub">What the chain terminates in.</p>
+<div class="tw"><table>
+<thead><tr><th>Component</th><th>What it is</th><th>What it does not do</th></tr></thead>
+<tbody>
+<tr><td><code>dimension</code></td><td>Σ(increment per event), terminated by exhaustion</td><td>It is never stored, read or compared</td></tr>
+<tr><td><code>stopping</code></td><td>Substrate runs out — exhaustion, not comparison</td><td>No reader, no threshold, no comparator</td></tr>
+<tr><td><code>factors</code></td><td>Pool size, cycle rate, duration, increment per event</td><td>Each is individually ignorant of the product</td></tr>
+<tr><td><code>gate</code></td><td>Macrophage state — build or scar</td><td>Carries no magnitude</td></tr>
+<tr><td><code>vasculature</code></td><td>Permits outgrowth; orients migrating cells</td><td>Carries no identity</td></tr>
+<tr><td><code>boundary</code></td><td>Externally imposed; supplies the number</td><td>Not available from inside the tissue</td></tr>
+<tr><td><code>setpoint</code></td><td>Defended on the <em>per-unit</em> dimension only</td><td>The total is not defended at all</td></tr>
+<tr><td><code>termination</code></td><td>A budget — and what separates regeneration from a tumour</td><td>Not a setpoint to be defeated</td></tr>
+</tbody></table></div>
+
+<footer>
+  Built from a 91,000-word adversarial synthesis. Statuses reflect that document's own evidence bar: <em>survives</em> means it withstood attempts to eliminate it, not that it is proven. Four claims on this map were corrected within a day of being recorded.
+</footer>
+</div>
+
+<script>
+const L=["EXTERNAL / OPERATOR","ORGANISM","ORGAN · limb segment","TISSUE","CELL","SUBCELLULAR","MOLECULAR"];
+const N=[
+{id:1,c:0,l:3,r:0,s:"e",t:"ECM stores the dimension",w:"Extracellular matrix",q:"Where in the matrix is absolute size specified?",a:"Nowhere. Matrix is deposited output with no program of its own — it is built by cells to a geometry it does not itself hold. This is the first and most durable elimination in the inquiry, and it survived every later attempt to overturn it.",ev:"Standing claim. One corollary drawn from it was later retracted: that the controllable objects are therefore only the cell and the geometry. In dense fibrous tissue the fibril is a third."},
+{id:2,c:1,l:1,r:0,s:"e",t:"A spatial field",w:"Organism · formal",q:"If not the matrix, is the dimension held as a field — a spectral invariant, a geometry, a global form reconstructible from local rules?",a:"No carrier was found. The reconstruction results that make such a field formally coherent require operators the tissue has no way to instantiate, and the distance they recover is a consequence of structure rather than a stored quantity.",ev:"Nine-candidate audit. Swapping spatial primitives for temporal ones leaves the problem's formal status unchanged."},
+{id:3,c:1,l:1,r:1,s:"e",t:"Non-local: microbiome → cosmos",w:"Organism · boundary",q:"If the carrier is not inside the organ, is the boundary condition the organism, the superorganism, the environment, the biosphere?",a:"Every candidate outside the organism fails the same way: the outer domains are spatially uniform and therefore supply zero bits of positional information. One exception survives — temporal variability, which does cross the boundary and does change outcomes, but sets a level rather than a dimension.",ev:"Temperature shifts critical size measurably. Photoperiod, tested as a control, has no effect on adult mass at all."},
+{id:4,c:2,l:0,r:0,s:"s",t:"Externalise the reference",w:"Operator",q:"Does the tissue have to hold the dimension at all?",a:"No. In distraction osteogenesis the operator supplies the reference and the tissue supplies only a sensor, a comparator and a depositional lineage. Eighteen centimetres of new bone in adult humans, with no stored target anywhere in the system.",ev:"Mean gain about a third of original bone length, goal met in 31 of 35 attempts, and the bone shows no resistance as it lengthens."},
+{id:5,c:3,l:2,r:0,s:"s",t:"BUDGET",w:"Organ",q:"What kind of object specifies an endpoint without holding a value?",a:"A consumable quantity whose exhaustion terminates the process. The growth plate holds a stock of progenitor divisions; final length is divisions × length gained per division. Neither factor knows the product, and nothing anywhere represents it.",ev:"Senescence is a function of divisions rather than time. Catch-up growth, resting-zone depletion and donor-age-determined behaviour on transplant all fit."},
+{id:6,c:4,l:6,r:0,s:"e",t:"Per-division register",w:"Molecular",q:"Where is the budget's register — what holds the count?",a:"A faithful per-division methylation signature exists and ticks with each division, halting when the cycle is arrested. It gates nothing. An odometer in a car with no destination: the mark is real and it is not a controller.",ev:"This elimination later explained itself — a budget stops by being empty, not by being compared, so there is no reader for a mark to act through."},
+{id:7,c:4,l:6,r:1,s:"c",t:"Governor ≠ register?",w:"Molecular",q:"If the register does not govern, what does?",a:"The distinction collapses. A bistable transcriptional circuit with hysteresis is simultaneously the register and the governor — its state is the memory, and its state is what gates. A transient pulse at one stage triples organ size; the same pulse one stage later does nothing at all.",ev:"Independently confirmed in a second organism, on a different axis, with different genes — a self-sustaining feedback loop holding positional memory."},
+{id:8,c:5,l:4,r:0,s:"e",t:"Immune system holds it",w:"Cell",q:"The immune system executes the depositional program — does it also carry the specification?",a:"No, on three branches. Resident macrophages are niche-imprinted and receive positional identity rather than carrying it. Inducer cells can initiate a structure anywhere but their position comes from the needle. And where immune cells build structure de novo, the result is explicitly size-unregulated.",ev:"Every trace leads back to stroma. The immune system is the builder and the foreman; it is never the surveyor."},
+{id:9,c:5,l:4,r:1,s:"s",t:"Macrophage = GATE",w:"Cell",q:"If the immune system does not specify, what does it do?",a:"It selects the branch. Build or scar — architecture-restoring deposition versus fibrosis. This is the single most consequential controllable object found anywhere in the inquiry, and it is controllable in adult tissue by mechanical and pharmacological routes both.",ev:"Stimulated contraction during immobilisation returns collagen content to control range and more than halves macrophage accumulation, with the whole fibrotic cascade falling in proportion."},
+{id:10,c:6,l:4,r:0,s:"c",t:"Stromal cell = surveyor?",w:"Cell",q:"Everything traces to stroma — is the stromal cell the surveyor?",a:"A level error, and correcting it changes what the finding licenses. Three distinct things were collapsed: stroma is a compartment and makes a location claim, the mesenchymal lineage is a carrier, and the fibroblast is one differentiation state. In half the source results the carrier is explicitly not a fibroblast.",ev:"The magnitude recipe is a progenitor property, and a terminal fibroblast has no pool. So the progenitor rule and the surveyor question are one constraint named twice."},
+{id:11,c:6,l:5,r:0,s:"s",t:"Chromatin positional memory",w:"Subcellular · nucleus",q:"Where is positional identity held, and does it travel with the cell?",a:"In chromatin, as repressive marks acting as stop signals, held by connective tissue cells — and it transplants. Cells taken from a distal position and moved proximally still regenerate only the distal structure. The program survives relocation to a new signalling environment.",ev:"The decisive manipulation: transplanted cells regenerate what they remember, not what their surroundings would specify."},
+{id:12,c:6,l:4,r:1,s:"s",t:"A recipe, not a dimension",w:"Cell · lineage",q:"Can magnitude itself be carried and transplanted?",a:"Yes — but as a recipe rather than as a number. Transplanted mesenchyme carries donor-species size and shape into a host of another species, implemented as progenitor count × cycle rate × time-to-differentiation. The product is a dimension; none of the three factors knows it.",ev:"Donor cells keep their own cycle rate inside the slower host and differentiate on their own schedule. Roughly double the progenitor count, a shorter cycle, an earlier timetable."},
+{id:13,c:7,l:1,r:0,s:"e",t:"No stored dimension anywhere",w:"Organism · terminal",q:"So where is the dimension stored?",a:"Nowhere, and looking for storage was the error. Four independent systems that determine an absolute size were traced to the bottom and not one stores a dimension. Three store a recipe whose product is a dimension; the fourth has an operator supply it from outside.",ev:"There is no size gene because there is no size value. Seventeen-fold body-size range across breeds of one species maps to six loci — every one a growth-axis gene, not one a size or position gene."},
+{id:14,c:7,l:2,r:0,s:"s",t:"Exhaustion ≠ comparison",w:"Organ",q:"If nothing is compared, how does anything stop?",a:"A budget stops a process by being empty, not by being compared against zero. There is no reader, no threshold and no comparison step. The growth plate does not check a count against a limit — it runs out of substrate, and the governor is the absence of substrate.",ev:"This is the hinge. It explains every failed register search at once: the inquiry was looking for a reader in a system that has none."},
+{id:15,c:8,l:2,r:0,s:"s",t:"Dimension = Σ(increment)",w:"Organ",q:"What kind of object is a dimension, then?",a:"The product of running a process. It exists nowhere before the process has run, which is why there is no register for it — while each factor is registered perfectly ordinarily in a pool, in cell-cycle machinery, in a switch state. The register question was malformed one level up and well-posed one level down.",ev:"Consequences: effects on factors are multiplicative, re-specification is a malformed goal, and there is no setpoint to push against."},
+{id:16,c:8,l:3,r:0,s:"s",t:"A length-carrying factor is required",w:"Tissue · dimensional",q:"Which factor carries the units of the answer?",a:"Count × (1/time) × time yields a count, which is dimensionless. No combination of counts, rates and durations produces a length — at least one factor must carry length units. The inquiry's own equation named that term early and then spent eleven sections on the dimensionless ones.",ev:"Dimensional analysis identified the gap before any literature did."},
+{id:17,c:9,l:3,r:0,s:"s",t:"Cartilage: h_max dominates",w:"Tissue · growth plate",q:"In cartilage, how is the variance in elongation rate actually divided?",a:"Hypertrophic cell enlargement accounts for roughly half of it, proliferation for under a tenth, and cycle time varies least of all. The field's own steady-state model has been written as new cells per day × final hypertrophic cell height since the 1990s — the product architecture, already in the orthopaedic literature.",ev:"The enlargement phase is osmotic, its duration varies most between fast and slow plates, and it is locally regulated by the growth axis's strongest size locus."},
+{id:18,c:9,l:4,r:0,s:"o",t:"Chondrocyte volume — NKCC1",w:"Cell · chondrocyte",q:"Is the dominant factor pharmacologically movable?",a:"Yes, and cleanly. An approved loop diuretic that inhibits the cotransporter driving hypertrophic volume expansion cut bone lengthening by about a third in cultured bone, with total growth plate length and hypertrophic cell number unchanged. The intervention moved the length term and left the count alone.",ev:"Factor isolation, demonstrated. The direction shown is shortening; whether the opposite direction exists is unanswered."},
+{id:19,c:9,l:3,r:1,s:"s",t:"Tendon: the fibril is the length term",w:"Tissue · dense fibrous",q:"Does the cartilage ranking transfer to dense fibrous tissue?",a:"No, and this relocates the whole target. In postnatal tendon the fibril count per bundle and bundles per cell stay constant, cell density falls sevenfold, cell volume is constant — and fibril diameter and length grow. The matrix is the length term, and every factor identified before this point was a cell property.",ev:"The architecture is set embryonically and held fixed; the size of each unit supplies all subsequent growth. The A/B split appearing inside one tissue."},
+{id:20,c:9,l:5,r:0,s:"e",t:"Fibril diameter as a dial",w:"Subcellular · fibril",q:"If the fibril is the length term, can it simply be grown larger?",a:"No. Tensile strength and modulus both decrease significantly as fibril diameter increases, measured directly on isolated fibrils. Three independent lines agree, and the knockout phenotypes are laxity and impaired integrity. Fibril dimension is a specification with a correct value, not a dial where more is better.",ev:"The only line by direct mechanical measurement rather than phenotype inference. The result concerns diameter; whether lengthening carries the same penalty is untested."},
+{id:21,c:9,l:5,r:1,s:"s",t:"Muscle: serial sarcomere number",w:"Subcellular · sarcomere",q:"How does the one tissue that lengthens interstitially do it?",a:"By adding units in series until the per-unit length returns to a setpoint of roughly 2.7 micrometres. Addition does not begin until the per-unit value is pushed past that setpoint — a gated response, not a proportional one, and the second measured instance of a trigger threshold in this inquiry.",ev:"About four sarcomeres per hour per myofibril. Both tested distraction rates kept pace, with the setpoint defended throughout."},
+{id:22,c:9,l:6,r:0,s:"o",t:"Titin N2A–MARP brake",w:"Molecular",q:"Is the rate of unit addition limited, and is the limiter removable?",a:"Both. A signalosome held by titin releases on stretch and constrains longitudinal growth; removing it nearly doubles sarcomere addition. But the final total is unchanged — the knockout added more only because it started lower. The brake controls the rate of approach, not the destination.",ev:"The destination is set by the imposed length divided by the setpoint. So removing the brake yields not a longer muscle but one that keeps up with a faster imposition."},
+{id:23,c:10,l:1,r:0,s:"c",t:"Homeostasis cancels factor pushes",w:"Organism",q:"If factors are coupled, will any push just be compensated away?",a:"Partly, and the correction is in the level. Factors do compensate for one another — losing a count raises the increment to offset it — recovering most but not all of the deficit, permanently. But the defended variable is the per-unit dimension, not the total.",ev:"Compensation recovers roughly nine-tenths and leaves a permanent residual. Whether it is symmetric for a gain is the decisive untested question."},
+{id:24,c:10,l:1,r:1,s:"s",t:"Homeostasis is the engine",w:"Organism",q:"If the per-unit value is defended and the total is not, what follows?",a:"That the homeostat builds the new tissue. Impose a new total and the tissue manufactures units until the local variable returns to setpoint. Magnitude homeostasis was filed as a solved side-problem; it is in fact the mechanism by which an externally imposed dimension gets realised.",ev:"Distraction works because this works. The real ceiling is the maximum unit number — a budget, again."},
+{id:25,c:10,l:1,r:2,s:"o",t:"Compensation is gated",w:"Organism",q:"Is compensation continuous or triggered?",a:"Triggered. Below roughly a third of cells perturbed, neither the local nor the systemic response fired at all. Compensation has a threshold, which inverts the intuition about how to push: several small sub-threshold pushes across factors may escape it entirely while still multiplying.",ev:"The first design strategy in the inquiry derived from the architecture rather than borrowed from a mechanism."},
+{id:26,c:11,l:3,r:0,s:"s",t:"Window and gate are separable",w:"Tissue",q:"Are the developmental window and the build-or-scar gate the same object?",a:"No, and one result proves it. Adult tendon builds organised new matrix under mechanical load with the window closed. If the gate were merely the window's tissue-level expression, that could not happen — and only the window carries a cost.",ev:"Reopening a window is oncogenesis in one organ and tendinopathy in another. No comparable penalty attaches to the gate."},
+{id:27,c:11,l:4,r:0,s:"s",t:"Gate flipped mechanically",w:"Cell · macrophage",q:"Can the gate be set deliberately in adult tissue?",a:"Yes. Electrically stimulated contraction during immobilisation returns collagen content to within control range, raises range of motion, and more than halves macrophage accumulation — with the monocyte chemoattractant, the inflammatory cytokine, the fibrotic cytokine and the myofibroblast marker all falling in proportion.",ev:"The gate is immunological, the controller is active contraction, and the modality is standard physiotherapy."},
+{id:28,c:11,l:6,r:0,s:"o",t:"HIF-1α, not hypoxia",w:"Molecular",q:"Could hypoxia trigger growth with suppression intact?",a:"Not hypoxia — cyclic hypoxia is the most pro-tumour of the three regimes, and every practical protocol is cyclic, with the damage located in the reoxygenation rather than the hypoxia. But the factor downstream is a different object: stabilising it pharmacologically closed ear holes in non-regenerating mice, with cartilage and hair follicles.",ev:"Architecture rather than scar, from a drug delivered nowhere near the wound, abolished by knocking the factor down. The gate flipped a second way."},
+{id:29,c:11,l:3,r:1,s:"s",t:"Muscle fibroses, not fails",w:"Tissue · muscle",q:"Why does soft tissue cap imposition at a fifth of a bone's length when muscle can add a third of its fibre length in six days?",a:"Because under imposition it is mis-gated rather than capacity-limited. Fibrotic area peaks near half the muscle cross-section and stays at double baseline for weeks. Paralysis does not help and platelet concentrate does not help, because neither touches the branch.",ev:"Not activation-limited, not capacity-limited, mis-gated. Which demotes the rate brake to secondary and makes the gate primary."},
+{id:30,c:12,l:4,r:0,s:"s",t:"Macrophage → vessel → nerve",w:"Cell · chain",q:"Are the gate, the vasculature and the innervation three requirements or one chain?",a:"One chain. Hypoxia is sensed by macrophages, which secrete the vascular factor, which builds a polarised vessel network, along which glial cells migrate carrying axons. Disrupting the vessels or re-orienting them both compromise the result — so the vessels supply direction, not only blood.",ev:"Which puts the one mechanically controllable object in the inquiry at the head of the chain rather than beside it."},
+{id:31,c:12,l:3,r:0,s:"s",t:"Vasculature gates magnitude",w:"Tissue · vascular",q:"What does the vasculature contribute — identity or amount?",a:"Amount. Blocking the vascular receptor leaves blastema cell specification entirely intact and abolishes outgrowth; small blastemas form even without vasculature, and the effect is fully reversible. The exact mirror of the gate.",ev:"The gate decides kind and not magnitude; the vasculature gates magnitude and not kind. Between them they cover both axes, and neither supplies a target."},
+{id:32,c:12,l:3,r:1,s:"o",t:"Nerve is a casualty",w:"Tissue · nerve",q:"Under imposed strain, is the nerve a product of the chain or a victim of the procedure?",a:"A victim. Motor conduction velocity nearly halves during the distraction phase, with disorganised fibres, widened nodes and swollen myelin, recovering over two months by mechanical gliding rather than anything regenerative. Imposition injures muscle and nerve simultaneously.",ev:"Found only by asking a domain that owns the object — nerve surgery — rather than one that owns the topic."},
+{id:33,c:13,l:1,r:0,s:"s",t:"Termination is the difference",w:"Organism",q:"What separates the capacity being sought from the pathology that shares its machinery?",a:"Termination. Wound healing, regeneration and solid tumours share the angiogenic switch and share macrophages shifting state; what regeneration has is a defined endpoint. Regeneration is a tumour that stops — and stopping, in this model, is exhaustion.",ev:"So the object that breaks the equivalence is a budget: consumable, countable and manipulable, rather than a setpoint to be defeated."},
+{id:34,c:13,l:1,r:1,s:"o",t:"Not universal",w:"Organism · scope",q:"Does the product architecture hold everywhere?",a:"No. Given roughly twenty extra hours of growth, insect imaginal discs come out the same size — they stop on reaching the appropriate size even when given additional developmental time. That is a defended product, and the opposite of every vertebrate skeletal case here.",ev:"Good for the method and bad for the generalisation: both outcomes of the discriminating test are realised in nature, so no tissue can be assumed to behave like a growth plate rather than like a disc."}
+];
+const E=[[1,2],[1,4],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8],[8,9],[8,10],[10,11],[10,12],[7,13],[11,13],[12,13],[6,13],[13,14],[14,15],[15,16],[16,17],[17,18],[16,19],[19,20],[16,21],[21,22],[15,23],[23,24],[23,25],[9,26],[26,27],[26,28],[29,9],[19,29],[27,30],[30,31],[30,32],[24,33],[33,34],[15,34]];
+const DASH=new Set(["6-7","8-10","10-12","23-24","29-9","26-28"]);
+const CS={e:"--eosin",c:"--amber",s:"--verdigris",o:"--haem"};
+const ST={e:"eliminated",c:"corrected",s:"survives",o:"open"};
+
+const NW=140,NH=46,CW=158,RH=54,PX=124,PY=46;
+const maxR=L.map((_,i)=>Math.max(...N.filter(n=>n.l===i).map(n=>n.r),0));
+const bandH=maxR.map(m=>(m+1)*RH+12);
+const bandY=[];bandH.reduce((a,h,i)=>{bandY[i]=PY+a;return a+h;},0);
+const W=PX+14*CW+44, H=PY+bandH.reduce((a,b)=>a+b,0)+30;
+const svg=document.getElementById("g");
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+svg.setAttribute("width",W);svg.setAttribute("height",H);
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ns="http://www.w3.org/2000/svg";
+const el=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const pos=n=>({x:PX+n.c*CW,y:bandY[n.l]+6+n.r*RH+(maxR[n.l]===0?(bandH[n.l]-12-NH)/2:0)});
+const by={};N.forEach(n=>by[n.id]=n);
+
+// level bands
+L.forEach((name,i)=>{
+  svg.appendChild(el("rect",{x:0,y:bandY[i],width:W,height:bandH[i],fill:i%2?cv("--band"):"transparent",opacity:.55}));
+  svg.appendChild(el("line",{x1:0,y1:bandY[i],x2:W,y2:bandY[i],stroke:cv("--rule"),"stroke-width":1}));
+  const t=el("text",{x:10,y:bandY[i]+15,class:"lvl-label"});t.textContent=name;svg.appendChild(t);
+});
+svg.appendChild(el("line",{x1:0,y1:bandY[6]+bandH[6],x2:W,y2:bandY[6]+bandH[6],stroke:cv("--rule"),"stroke-width":1}));
+["asked of the matrix","spatial & non-local","externalised","budget","register","immune","stroma","no referent","product","factors","homeostasis","gate & window","chain","terminus"].forEach((s,i)=>{
+  const t=el("text",{x:PX+i*CW+NW/2,y:PY-14,class:"col-label","text-anchor":"middle"});t.textContent=s;svg.appendChild(t);
+});
+
+const eg=el("g",{});svg.appendChild(eg);
+const ng=el("g",{});svg.appendChild(ng);
+const edgeEls=[];
+E.forEach(([a,b])=>{
+  const p=pos(by[a]),q=pos(by[b]);
+  const x1=p.x+NW,y1=p.y+NH/2,x2=q.x,y2=q.y+NH/2;
+  const back=x2<x1;
+  const dx=Math.max(34,Math.abs(x2-x1)*.45);
+  const d=back
+    ? `M${p.x} ${y1} C${p.x-dx} ${y1} ${x2+NW+dx} ${y2} ${x2+NW} ${y2}`
+    : `M${x1} ${y1} C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`;
+  const dash=DASH.has(a+"-"+b);
+  const path=el("path",{d,fill:"none",stroke:cv("--ink-2"),"stroke-width":1.25,opacity:.5,class:"edge"});
+  if(dash)path.setAttribute("stroke-dasharray","4 3");
+  eg.appendChild(path);
+  edgeEls.push({a,b,path});
+  const ang=Math.atan2(y2-y1,back?-1:1);
+  const ax=back?x2+NW:x2, s=back?-1:1;
+  const head=el("path",{d:`M${ax} ${y2} l${-6*s} -3.1 l0 6.2 Z`,fill:cv("--ink-2"),opacity:.55,class:"edge"});
+  eg.appendChild(head);edgeEls.push({a,b,path:head});
+});
+
+const nodeEls=[];
+N.forEach(n=>{
+  const p=pos(n),col=cv(CS[n.s]);
+  const g=el("g",{class:"node",tabindex:"0",role:"button"});
+  g.appendChild(el("rect",{x:p.x,y:p.y,width:NW,height:NH,rx:2.5,fill:cv("--paper"),stroke:col,"stroke-width":1.5}));
+  g.appendChild(el("rect",{x:p.x,y:p.y,width:3.5,height:NH,fill:col}));
+  const words=n.t.split(" ");const lines=[];let cur="";
+  words.forEach(w=>{if((cur+" "+w).trim().length>22){lines.push(cur.trim());cur=w;}else cur+=" "+w;});
+  if(cur.trim())lines.push(cur.trim());
+  const top=p.y+NH/2-(lines.length-1)*6.6;
+  lines.slice(0,3).forEach((ln,i)=>{
+    const t=el("text",{x:p.x+11,y:top+i*13.2+4,fill:cv("--ink")});t.textContent=ln;g.appendChild(t);
+  });
+  g.addEventListener("click",()=>show(n.id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(n.id);}});
+  ng.appendChild(g);nodeEls.push({id:n.id,g});
+});
+
+const panel=document.getElementById("panel");
+function show(id){
+  const n=by[id],col=cv(CS[n.s]);
+  panel.style.borderLeftColor=col;
+  panel.innerHTML=`<div class="tag" style="color:${col}">${ST[n.s]}</div>
+    <h3>${n.t}</h3><div class="where">${n.w}</div>
+    <p><strong>${n.q}</strong></p><p>${n.a}</p><p class="ev">${n.ev}</p>`;
+  const keep=new Set([id]);
+  E.forEach(([a,b])=>{if(a===id)keep.add(b);if(b===id)keep.add(a);});
+  nodeEls.forEach(o=>o.g.classList.toggle("dim",!keep.has(o.id)));
+  edgeEls.forEach(o=>o.path.classList.toggle("dim",o.a!==id&&o.b!==id));
+}
+
+const order=[1,2,3,4,5,6,7,8,10,13,14,15,16,17,19,23,24,26,27,29,30,33,34];
+const spine=document.getElementById("spine");
+order.forEach(id=>{
+  const n=by[id];
+  const li=document.createElement("li");
+  li.innerHTML=`<div><div class="q">${n.q}</div><div class="a"><b style="color:${cv(CS[n.s])}">${ST[n.s]}</b> — ${n.t}</div></div>`;
+  li.addEventListener("click",()=>{show(id);document.querySelector(".scroller").scrollLeft=Math.max(0,PX+n.c*CW-300);});
+  spine.appendChild(li);
+});
+</script>
+</body>
+</html>
