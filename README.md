@@ -12,11 +12,20 @@ back to system faces and still works.
 ## What the map says
 
 The search swept every level of the organism looking for a stored dimension. It
-found **executors at every level and a surveyor at none** — because a dimension
-is not an object that gets stored. It is what a process leaves behind when it
-stops, and it stops by running out.
+found **executors at every level and a surveyor at none**: no mechanism
+represents a tissue's dimension or compares the achieved value against it.
 
-Three structural claims follow, and the map is organised around them:
+**But the dimension is not unspecified, and the first version of this page said
+otherwise.** It carried the exhaustion account alone — a dimension is what a
+process leaves behind when it stops, and it stops by running out. That explains
+**maintenance** and not **origination**: it says why a value returns, not why
+*that* value. The source corrected itself, and the corrected claim is that the
+dimension is **implied by the material and binding properties of the proteins
+that build and restrain the tissue, and those are sequence-encoded**. The
+homeostats store no number; the numbers are implicit in the molecules.
+
+Three structural claims carry the **maintenance** half, and all three still
+survive on the current page:
 
 - **Exhaustion is not comparison.** A budget ends a process by being empty, not
   by being checked against zero. There is no register, no reader, no comparator.
@@ -27,11 +36,28 @@ Three structural claims follow, and the map is organised around them:
   build-or-scar gate are different objects with different costs — one is guarded
   hard, the other can be set deliberately in adult tissue.
 
+## What the page gained
+
+The map now runs the **whole descent and terminates**: **59 nodes across 8
+levels**, ending at a physical constant (the Bohr radius) rather than at another
+relocation — which closes the recursion instead of moving it. Four sections were
+added beyond the map and the elimination sequence:
+
+- **The current model** — the corrected account above, stated as the claim rather
+  than as a conclusion reached.
+- **The intervention ladder** — what each class of change actually buys, with its
+  durability: single-factor pushes, pharmacological and genetic terminator
+  removal, imposition of a total, and selection.
+- **The target class** — the ~10 latent-complex anchors the search narrowed to,
+  reached by three successive refutations rather than by accumulation.
+- **Three error classes** — the inquiry's own failure modes, kept because the
+  source treats its errors as results.
+
 ## How to read it
 
 | axis | meaning |
 |---|---|
-| vertical | the biological level an object actually lives at — external operator, organism, organ, tissue, cell, subcellular, molecular |
+| vertical | the biological level an object actually lives at — external operator, organism, organ, tissue, cell, subcellular, molecular, **atom** |
 | horizontal | the order the inquiry went in |
 | dashed edge | a correction rather than a step |
 
@@ -51,7 +77,10 @@ organism, or one lineage. The product architecture in particular fits the cases
 it was built from, and insect imaginal discs are a live counterexample: given
 roughly twenty extra hours of growth they come out the same size.
 
-Built from a ~91,000-word adversarial synthesis held outside this repository.
+Built from a **~145,000-word** adversarial synthesis held outside this
+repository. **That figure is the source's own and moves with every revision** —
+it was ~91,000 when this page was first built, and the source is revised **in
+place** rather than appended to, so any local reading of it goes stale.
 
 ## Layout
 
