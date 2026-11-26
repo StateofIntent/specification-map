@@ -31,16 +31,68 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # BUILD AND DEPLOY ARE TWO JOBS, AND THAT IS NOT STYLE.
+  #
+  # One job that uploads the Pages artifact and then immediately asks the
+  # artifacts API for it is a race: the query can return before the upload is
+  # visible, and `deploy-pages` reports "No artifacts named github-pages were
+  # found" while the upload step directly above it says "successfully
+  # finalized" with an artifact id.
+  #
+  # THIS REPOSITORY'S FIRST DEPLOY FAILED EXACTLY THAT WAY, and it was written
+  # off as Pages not yet being switched to workflow mode. That was wrong. The
+  # sibling repository, with Pages enabled for weeks, hit the identical error
+  # twice in a row on 2026-11-27 — including on a fresh workflow_dispatch,
+  # with githubstatus.com reporting all systems operational. The race is the
+  # explanation for both.
+  #
+  # `needs: build` puts a job boundary between the upload and the query, which
+  # is what makes the artifact reliably visible, and is GitHub's own
+  # documented shape.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # EVERY PAGE, NOT index.html — written this way on purpose, from the
+      # first commit that has a build step at all.
+      #
+      # The sibling repository's version of this check read only index.html.
+      # That was right while the site was one page and silently wrong the
+      # moment it became three: a missing stylesheet would have deployed
+      # green, because an unstyled page renders as a page rather than as an
+      # error. This site is one page today. The loop is already general so
+      # that growing does not quietly outrun it.
+      #
+      # There are no local asset references yet — the page is self-contained,
+      # fonts come from Google and the favicon is a data URI — so this passes
+      # vacuously today, and says so rather than implying it checked something.
+      - name: every referenced local asset exists, on every page
+        run: |
+          cd site
+          miss=0; refs=0
+          for page in *.html; do
+            for ref in $(grep -oE '(src|href)="[^"#:]+"' "$page" \
+                         | sed -E 's/.*="([^"]+)"/\1/' | sort -u); do
+              refs=$((refs+1))
+              if [ ! -e "$ref" ]; then echo "MISSING: $ref (referenced by $page)"; miss=1; fi
+            done
+          done
+          echo "checked $refs local reference(s) across $(ls *.html | wc -l) page(s)"
+          [ "$refs" -eq 0 ] && echo "NOTE: no local references — this check passed vacuously"
+          exit "$miss"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
         uses: actions/deploy-pages@v4

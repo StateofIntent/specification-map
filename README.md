@@ -74,6 +74,20 @@ to workflow mode once:
 gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow
 ```
 
+The workflow is **two jobs**, `build` and `deploy`, and the `needs:` between
+them is load-bearing rather than tidy. A single job that uploads the Pages
+artifact and then immediately queries for it is a race: the query can return
+before the upload is visible, and `deploy-pages` reports *"No artifacts named
+github-pages were found"* while the upload step above it says *"successfully
+finalized"*.
+
+**This repository's first deploy failed exactly that way, and the cause was
+originally recorded wrongly** — as Pages not yet being in workflow mode. The
+sibling repository, with Pages enabled for weeks, hit the identical error twice
+in a row with GitHub reporting all systems operational, which ruled that
+explanation out. The job boundary is the fix, and it is GitHub's documented
+shape.
+
 ## Licence
 
 Not yet chosen. The code and the prose may want different ones — a permissive
