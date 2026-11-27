@@ -5,43 +5,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Specification Map</title>
 <!-- ============================================================
-     SPECIFICATION MAP — standalone build
+     SPECIFICATION MAP v4 — standalone build
      A reasoning map of an adversarial inquiry into how biological
      tissue specifies absolute size, position and dimension.
+     Built from a 204,000-word synthesis carrying 124 falsifiable items.
 
-     Thesis: no mechanism represents a tissue's dimension or compares
-     the achieved value against it; but the dimension is implied by the
-     material and binding properties of the proteins that build and
-     restrain the tissue, and those are sequence-encoded.
+     THESIS. No mechanism represents a tissue's dimension or compares
+     the achieved value against it — and that is a requirement on any
+     coordination-free system, not a fact about biology. Below 1.6 um
+     a molecule can span a structure and rulers work; up to ~1 mm
+     diffusion crosses fast enough to coordinate; above that neither
+     is available and only monotone local accumulation remains.
 
-     STRUCTURE
-       CSS            histology palette (haematoxylin / eosin / verdigris /
-                      amber), light + dark, --font-d/b/m type scale.
-       #g (svg)       stratigraphic graph. Vertical = biological level
-                      (8 bands, operator -> atomic). Horizontal = inquiry
-                      order (27 columns). Built entirely from the data
-                      arrays in the script below.
-       #panel         detail pane; updated by show(id).
-       #spine         the elimination sequence, 48 rows, from order[].
-       tables         the current model, the intervention ladder,
-                      the target class.
+     SECTIONS
+       Three regimes   #ladder — log scale ladder, four physical caps
+       The map         #g      — 87-node stratigraphic graph
+       #panel                  — detail pane, updated by show(id)
+       #spine                  — the elimination sequence, 76 rows
+       tables                  — architecture catalogue (8), what the
+                                 cell does, the current model, the
+                                 intervention ladder, the target class
 
-     DATA MODEL  (edit these, not the renderer)
-       L      = level band names, top to bottom.
-       N      = nodes. {id, c:column, l:level, r:row-within-band,
-                        s:status, t:short label, w:where,
-                        q:question, a:answer, ev:evidence note}
+     DATA MODEL  (edit these, not the renderers)
+       L      = level band names, top to bottom (8).
+       N      = nodes {id, c:column, l:level, r:row-in-band,
+                       s:status, t:label, w:where, q:question,
+                       a:answer, ev:evidence note}
        E      = directed edges [from,to].
-       DASH   = edge keys "a-b" drawn dashed; these mark corrections.
-       CS/ST  = status colour + status word.
+       DASH   = edge keys "a-b" drawn dashed — these mark corrections.
+       CS/ST  = status colour + word.
                 e=eliminated  c=corrected  s=survives  o=open
 
      LAYOUT INVARIANTS
-       W hardcodes the column count (27 * CW). If you add a column
-       past 26, raise it and raise svg{min-width} in the CSS to match.
-       The closing band rule references bandY[7]+bandH[7]; if you add
-       a 9th level, bump both indices. Row (r) within a band must be
-       unique per column, or boxes overlap.
+       W hardcodes the column count (41 * CW). Adding a column past 40
+       means raising it and #g{min-width} together.
+       The closing band rule uses bandY[7]+bandH[7]; a 9th level needs
+       both indices bumped. Row (r) must be unique per column per band
+       or boxes overlap — the render test checks this.
+       #ladder has its own sizing; the min-width rule is scoped to #g
+       so the ladder is not stretched to the graph's width.
      ============================================================ -->
 <style>
 *{box-sizing:border-box}
@@ -88,7 +90,9 @@ h2+.sub{color:var(--ink-2);font-size:.92rem;max-width:68ch;margin:0 0 1.2rem}
 .sw{width:11px;height:11px;border-radius:2px;flex:none}
 
 .scroller{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--paper-2)}
-svg{display:block;min-width:4440px}
+svg{display:block}
+#g{min-width:6700px}
+#ladder{width:100%;min-width:720px;height:auto}
 .hint{font-family:var(--font-m);font-size:.7rem;color:var(--ink-2);margin:.5rem 0 0}
 
 .node rect{transition:opacity .12s}
@@ -135,17 +139,30 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
 <header>
   <div class="eyebrow">Reasoning map · tissue growth, position and dimension</div>
   <h1>Specification Map</h1>
-  <p class="thesis">The search swept every level of the organism looking for the thing that stores a dimension, and found executors at every level and a surveyor at none. No mechanism represents a tissue’s dimension or compares the achieved value against it. But the dimension is implied by the material and binding properties of the proteins that build and restrain the tissue, and those are sequence-encoded. The homeostats store no number; the numbers are implicit in the molecules.</p>
+  <p class="thesis">No mechanism represents a tissue’s dimension or compares the achieved value against it — and that is not a fact about biology but a requirement on any system built the way this one is. Below 1.6&nbsp;µm a molecule can span a structure and rulers work. Up to about a millimetre diffusion crosses fast enough to coordinate. Above that, neither is available, and only monotone local accumulation remains. <strong>Position is specified while the organism is small enough to coordinate. Size is not, because by the time there is a size the organism is too large.</strong></p>
   <div class="meta">
-    <span>59 nodes · 8 levels</span>
+    <span>87 nodes · 8 levels</span>
     <span>Worked example: the limb segment</span>
-    <span>Descends to the Bohr radius</span>
+    <span>Four physical caps</span>
+    <span>Eight architectures</span>
     <span>Click any node for its reasoning</span>
   </div>
 </header>
 
+<h2>Three regimes</h2>
+<p class="sub">Two caps, each computable from constants, partition the entire subject. Everything the inquiry found about where a mechanism can live follows from where a structure sits on this line.</p>
+
+<div class="scroller" style="overflow-x:auto;background:transparent;border-color:var(--rule)"><svg id="ladder" role="img" aria-label="Logarithmic scale ladder from the Bohr radius to human stature, marking four physical caps and three regimes"></svg></div>
+
+<div class="grid2" style="margin-top:1.2rem">
+  <div class="card"><h4>Regime I &mdash; below 1.6 &micro;m</h4><p><strong>A molecule can span it, so rulers work.</strong> Secretion needle 55&nbsp;nm, flagellar hook 55&nbsp;nm, thick filament 1.6&nbsp;&micro;m. But rulers are <em>permitted</em> here, not required &mdash; the centriole is a 500&nbsp;nm structure that uses a capping balance and varies two-fold.</p></div>
+  <div class="card"><h4>Regime II &mdash; 1.6 &micro;m to ~1 mm</h4><p><strong>No ruler, but diffusion crosses in minutes.</strong> The fly embryo is 500&nbsp;&micro;m and crosses in 41.7&nbsp;minutes against a 50&ndash;60&nbsp;minute nuclear cycle. This is where positional information is measured, and where a cell could afford a comparator.</p></div>
+  <div class="card"><h4>Regime III &mdash; above ~1 mm</h4><p><strong>Neither.</strong> Diffusion crosses a femur in 51&nbsp;years and a standing human in 918. A comparator at organ scale is not missing from the evidence &mdash; it is <em>precluded</em>, and the number follows from two constants.</p></div>
+  <div class="card"><h4>What remains in Regime III</h4><p><strong>Monotone local accumulation, and nothing else.</strong> A coordination-free system can implement a program if and only if it is monotonic, and <em>has this reached final size</em> is a universally quantified negative. <strong>A tissue cannot know it is finished. It can only stop.</strong></p></div>
+</div>
+
 <h2>The map</h2>
-<p class="sub">Vertical position is the biological level at which an object actually lives. Horizontal position is the order of the inquiry. Most eliminations were <em>level errors</em> — a question asked at a level where it was malformed, which became well-posed one level down. The map now runs the whole descent, and the descent terminates: the bottom band holds a physical constant rather than another relocation.</p>
+<p class="sub">Eighty-seven findings in the order they were reached, read left to right. Vertical position is the biological level at which an object actually lives. Horizontal position is the order of the inquiry. Most eliminations were <em>level errors</em> — a question asked at a level where it was malformed, which became well-posed one level down. The map now runs the whole descent, and the descent terminates: the bottom band holds a physical constant rather than another relocation.</p>
 
 <div class="legend">
   <span><i class="sw" style="background:var(--eosin)"></i>eliminated</span>
@@ -189,6 +206,38 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
   <div class="card"><h4>The target class — moves a total</h4><p><strong>Latent-complex anchors, ten of them.</strong> Narrowed from thousands of structural proteins through seven enclosing proteins and six growth-factor binders. Nine of ten carry dimensional phenotypes; six of eleven candidates carry common human height variation; one segregates dose-dependently with height in dogs.</p></div>
   <div class="card"><h4>The route — local and directional</h4><p><strong>Operator level, molecular payload.</strong> Nanoparticles beside a growth plate shorten that limb significantly with whole-body growth unchanged, and a one-sided injection tilts the epiphysis about seven degrees. Dose, site and geometry are all controllable. The lengthening direction has never been attempted.</p></div>
 </div>
+
+<h2>The architecture catalogue</h2>
+<p class="sub">Eight ways to end a process without comparing anything to a target. Six were assembled from this inquiry; the seventh and eighth were forced by the cell, and both describe outputs the original six structurally could not express.</p>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Architecture</th><th>What accumulates</th><th>Read locally as</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Budget exhaustion</strong> &mdash; and its dual, the <em>adder</em>, which counts up to a quota rather than down to zero</td><td>divisions used, or protein accumulated</td><td>is there a progenitor left; has the quota been reached</td></tr>
+<tr><td>2</td><td><strong>Stimulus consumption</strong> &mdash; the response destroys its own trigger</td><td>response delivered</td><td>is there still stretch</td></tr>
+<tr><td>3</td><td><strong>Parametric fixed point</strong> &mdash; a dynamical attractor</td><td><em>nothing</em> &mdash; it computes nothing at all</td><td>&mdash;</td></tr>
+<tr><td>4</td><td><strong>Competitive surface occupancy</strong></td><td>coating</td><td>is there a free binding site</td></tr>
+<tr><td>5</td><td><strong>Product-as-terminator</strong> &mdash; the structure builds what stops it</td><td>product</td><td>receptor occupancy</td></tr>
+<tr><td>6</td><td><strong>The timer</strong> &mdash; the only one that stores anything, and what it stores is a <em>duration</em></td><td>elapsed time</td><td>a clock</td></tr>
+<tr><td>7</td><td><strong>Quantised geometric sizing</strong> &mdash; a self-closing shell admits only certain configurations</td><td>&mdash; sizes form a <em>discrete set</em>, intermediates forbidden</td><td>does the shell close</td></tr>
+<tr><td>8</td><td><strong>Steric self-blocking</strong> &mdash; the product physically occludes its own re-initiation</td><td>&mdash; holds a count at <em>exactly two</em></td><td>is the site occupied</td></tr>
+</tbody></table></div>
+<p class="hint">Every one of 1&ndash;6 fires on a monotonically accumulating quantity crossing a locally readable threshold, which is what the coordination theorem permits. 7 and 8 produce a discrete set and a small integer, which no magnitude-producing architecture can.</p>
+
+<h2>What the cell does</h2>
+<p class="sub">The cell is the one place a comparator is physically affordable: a 20 &micro;m cell crosses diffusively in about four seconds. So the test is not whether a comparator is possible but whether biology builds one when it can.</p>
+<div class="tw"><table>
+<thead><tr><th>Structure</th><th>Size</th><th>Variability</th><th>Mechanism</th></tr></thead>
+<tbody>
+<tr><td>COPI vesicle</td><td>52.1 &plusmn; 2.2 nm</td><td><strong>CV 4%</strong></td><td>coat geometry</td></tr>
+<tr><td>Clathrin vesicle</td><td><strong>peaks at 42, 60, 70, 80 nm</strong></td><td>intermediates rare</td><td>quantised cage</td></tr>
+<tr><td>Proteolipid nanodroplet</td><td>42.4 &plusmn; 4.3 nm</td><td>CV 10%</td><td>proteinaceous coat</td></tr>
+<tr><td>Centriole</td><td>~500 &times; 230 nm</td><td><strong>range 330&ndash;600 nm</strong></td><td>elongation vs capping &mdash; <em>no monitoring system</em></td></tr>
+<tr><td>Hemifusion diaphragm</td><td>158 &plusmn; 61 nm</td><td>CV 38%</td><td>parametric fixed point</td></tr>
+<tr><td>Larger vesicle</td><td>299 &plusmn; 96 nm</td><td>CV 32%</td><td>balance</td></tr>
+<tr><td>Exclusome</td><td>cargo-determined</td><td>&mdash;</td><td><strong>none</strong> &mdash; a nucleus minus its gate</td></tr>
+<tr><td>Whole cell</td><td>&mdash;</td><td>CV 8&ndash;20%</td><td><strong>adder</strong> &mdash; counts a division protein, never its volume</td></tr>
+</tbody></table></div>
+<p class="hint">Tight below ~100 nm, loose above ~150 nm, several measured by one method on one sample. <strong>And in the one regime where a comparator was affordable, the cell counts a protein instead.</strong></p>
 
 <h2>The current model</h2>
 <p class="sub">What the chain terminates in. Three rows were rewritten after the central claim was corrected twice: <em>uncontrolled</em> conflated <em>not directly regulated</em> with <em>not regulated</em>, and <em>stores nothing</em> answered maintenance rather than origination.</p>
@@ -254,7 +303,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
 </div>
 
 <footer>
-  Built from a 147,000-word adversarial synthesis carrying 60 falsifiable items. Statuses reflect that document's own evidence bar: <em>survives</em> means it withstood attempts to eliminate it, not that it is proven. Nine claims on this map were corrected or retracted after being recorded, including the central one, twice. Dashed edges mark them.
+  Built from a 204,000-word adversarial synthesis carrying 124 falsifiable items. Statuses reflect that document's own evidence bar: <em>survives</em> means it withstood attempts to eliminate it, not that it is proven. Fifteen claims on this map were corrected or retracted after being recorded, including the central one twice and the ruler principle twice. Dashed edges mark them. The most recent correction found that most of the agreements recorded here as independent convergence are one constraint counted several times.
 </footer>
 </div>
 
@@ -321,9 +370,38 @@ const N=[
 {id:57,c:25,l:1,r:0,s:"s",t:"Six of eleven in human height GWAS",w:"Organism · population",q:"Is this a mechanism of ordinary size or only of disease?",a:"Of ordinary size. Six of the eleven carry common human height variation, and the family's strongest signal is a gene that was absent from the list the inquiry had built from syndromes. The largest syndromic effect carries no common variation at all, which is what a rare allele under selection should look like.",ev:"A class assembled from disease genes systematically under-samples the genes of normal variation, because those genes cause no disease. Each entry point is blind to the other's best members."},
 {id:58,c:26,l:1,r:1,s:"s",t:"Segregating in dogs, by dose",w:"Organism · natural variation",q:"Does the class show up in natural variation outside humans?",a:"Yes, with allele dosage. Variants in one member are associated with height at the withers in two breeds — about 4 per cent shorter in one and 10 in the other, with carriers intermediate in both and replication across breeds.",ev:"The inquiry had cited the seventeen-fold mass range across dog breeds for a hundred thousand words as proof that selection moves size, and never once asked which genes. One of them is in this class."},
 {id:59,c:26,l:0,r:0,s:"o",t:"Local compartment delivery",w:"Operator · the route",q:"Is there a route that is local, molecular and directional at once?",a:"The delivery platform already exists. Retinoid-loaded nanoparticles injected beside a growth plate shorten that tibia significantly against a contralateral control with whole-body growth unchanged, and a one-sided injection tilts the epiphysis about seven degrees — so dose, site and geometry are all controllable.",ev:"The demonstrated direction is shortening. The lengthening direction — the same platform loaded with an agent that lowers the signal — has never been attempted, and a tibial injection cannot cause the aortic rupture that killed the systemic route."}
+,
+{id:60,c:27,l:1,r:0,s:"s",t:"The absence, finally measured",w:"Organism · bilateral asymmetry",q:"Every version of the central negative rests on failing to find a comparator. Can the absence be measured instead?",a:"Two limbs, one genome, one endocrine environment, two independent runs. Pooled leg-length inequality gives mean 5.21 mm, SD 4.1 mm in 573 people; ninety per cent carry some asymmetry; one in a thousand exceeds 20 mm across 2.68 million. Fitting a half-normal gives a signed difference that is Gaussian with sigma about 6.7 mm, and that one parameter reproduces every reported threshold.",ev:"Per-limb developmental noise is 4.7 mm on 870 mm, a coefficient of variation of 0.54 per cent. Nine people in ten carry an uncorrected 5 mm difference between two limbs built from one genome, and nothing reads one against the other."},
+{id:61,c:27,l:2,r:0,s:"c",t:"The counting model died on its scaling",w:"Organ · correction",q:"If a dimension is a sum of independent increments, noise should fall as one over the square root of the count. Does it?",a:"No. A counting process needs about 34,000 units to give 0.54 per cent noise, which at 25 nanometres per cell is 870 millimetres, the exact limb being measured. Two significant figures, and wrong. Relative asymmetry is flat at half a per cent from 342 to 870 millimetres where counting requires it to fall by a factor of 1.6.",ev:"A one-parameter model fitted to one point is not a prediction. The exponent is 1.20 where it must be 0.50, so the increments are not independent and the noise is proportional. The product form survives; the additive reading does not."},
+{id:62,c:28,l:4,r:0,s:"e",t:"The osmotic hypothesis fails",w:"Cell · chondrocyte",q:"Is the dominant length term set by swelling, and does its chain close in sequence?",a:"Neither. Enlargement runs in three phases, and cells dissociated into high-osmolarity medium still show all three, so the swelling is not a response to the ionic environment. The phase that varies most between bones is renewed synthesis at low density, not swelling, and the authors state they do not determine the setpoint.",ev:"It splits the per-unit value in two. Titin's increment is sequence-encoded and its chain closes. A chondrocyte's volume is the output of a timed process and relocates to duration. Only one of them terminates."},
+{id:63,c:28,l:4,r:1,s:"o",t:"Duration is the single frontier",w:"Cell · open",q:"After four lines of inquiry, what remains unanswered?",a:"One thing, reached from three directions in a single pass. The cell-volume chain relocates to the duration of a synthetic phase. The bone-proportion data find the program shifted earlier in shorter bones with no cellular-senescence markers. And duration has been a bare scalar in every formula in the review without once being interrogated.",ev:"The frontier is singular for the first time. Later passes add two more routes to the same place, bringing it to five."},
+{id:64,c:29,l:6,r:0,s:"s",t:"A field that asks this exact question",w:"Molecular · protrusions",q:"Does any field study length control in a tractable system?",a:"One does, and it was reached at 153,000 words. Thirteen tabulated mechanisms across flagella, cilia, stereocilia, filopodia, axons, secretion needles and bacterial hooks, with absolute reproducible lengths from 55 nanometres to 30 micrometres. Single organelles, one dimension each, full forward genetics.",ev:"Its own summary is that no mechanism compares a measured length against a stored set-point. A field built to find length control, with every methodological advantage this review lacks, has not found a comparator either."},
+{id:65,c:29,l:2,r:0,s:"s",t:"A sixth architecture: the timer",w:"Organ · catalogue",q:"Can the five reference-free architectures absorb an independent taxonomy?",a:"Eleven of thirteen, without extension. Limited pool and waiting room are budget exhaustion; balance point and force balance are the parametric fixed point; coassembly is product-as-terminator; reaching a target is the operator-supplied reference. The residue is a time-keeper, which is none of the five.",ev:"Of the six, the timer is the only one in which anything is stored, and what is stored is a duration rather than a dimension. The claim that these architectures store nothing whatever is now false for one of six."},
+{id:66,c:30,l:6,r:0,s:"s",t:"Rulers are size-capped",w:"Molecular · dimensional",q:"Why do the two mechanisms that store a target length not transfer to tissue?",a:"Because a determining quantity that is itself a length needs an object that long. Both true rulers in the taxonomy operate near 50 nanometres, and everything above two micrometres uses something reference-free. The largest realised molecular ruler is titin on a thick filament at 1.6 micrometres, against a 400 millimetre femur.",ev:"A ratio of 250,000. Timers have no size limit because transit time scales with length however long the length is. A clock has no ceiling; a ruler does, and the difference is dimensional order."},
+{id:67,c:30,l:5,r:0,s:"s",t:"Five faithful records, none of them read",w:"Subcellular · pattern",q:"How often does biology measure a quantity accurately and then do nothing with it?",a:"Five times, in five unrelated chemistries. Mode accumulation encodes volume exactly. A methylation signature counts divisions faithfully. Advanced glycation and amino-acid racemisation both record tissue age precisely. Arterial residual stress is a physical record of growth history.",ev:"Not one is read by a mechanism that acts on it. One unread record is an accident; five is the architecture. The system measures and does not couple measurement to control."},
+{id:68,c:31,l:0,r:0,s:"s",t:"Pool expansion lengthens a limb",w:"Operator · the route",q:"Changing the question from what stops growth to what bounds the count: does it return anything?",a:"A local, bidirectional lever on a linear dimension. Agonist beads beside a growth plate, with the contralateral leg as a paired control, gave a significantly longer femur at one month and a difference that grew at two and six. Inhibition after the same stage caused premature fusion.",ev:"Three lines say the lever is the count and not the rate, and the strongest needs no cell counting: a rate increase offsets, a pool increase diverges, and the difference compounded over six months."},
+{id:69,c:31,l:1,r:0,s:"c",t:"The demonstration animal does not fuse",w:"Organism · caveat",q:"Does that route reach the adult case?",a:"No. Rodents do not undergo epiphyseal fusion at sexual maturity and their longitudinal growth continues, so the result was obtained in an organism that never has the adult problem. It shows a pool can be expanded where the pool never closes.",ev:"Found by researching a different question. No audit of the result would have surfaced it, because the fact is not about the mechanism but about the animal."},
+{id:70,c:32,l:2,r:0,s:"c",t:"Form and size were never one problem",w:"Organ · the conjunction",q:"The inquiry has pursued form and size together. Has it produced both?",a:"It has produced a theory of size and four scattered instances on form. The two are formally different: a drum's volume is spectrally determined and its shape is not. And the dimensional argument says which is tractable, because a direction is dimensionless and the molecular span cap does not apply to it at all.",ev:"A conflation hides a distinction inside one word. A conjunction hides a whole problem inside the word and, and it is worse, because every section advancing one half can be truthfully described as progress on the whole."},
+{id:71,c:32,l:4,r:0,s:"s",t:"The form variable is an angle",w:"Cell · rotation",q:"What orients the addition of a unit?",a:"Not the division plane, which lies perpendicular to the growth axis so that daughters arrive side by side. A separate post-division rotation makes the column, and daughters stack only past sixty degrees. Perfect rotations are rare at under six per cent, and clones tolerate about sixty per cent misrotation before expanding orthogonally instead.",ev:"An angle with a dimensionless threshold, which is exactly what a molecule can specify at any tissue size. And columns are absent embryonically, so the embryo makes length without form and the postnatal plate adds form on top."},
+{id:72,c:33,l:1,r:0,s:"s",t:"A theorem behind the absence",w:"Organism · coordination",q:"Is the missing comparator a fact about biology or a requirement on any system like this?",a:"A requirement. A program has a consistent coordination-free distributed implementation if and only if it is monotonic, and negation and universal quantification break monotonicity. Asking whether a tissue has reached its final size asserts that no further growth will occur, which is a universally quantified negative over the whole tissue.",ev:"So a tissue cannot know its size is complete. It can only stop. And the catalogue is exactly what the theorem permits: monotone accumulators crossing locally readable thresholds, plus one fixed point that computes nothing at all."},
+{id:73,c:33,l:2,r:0,s:"s",t:"Position has a channel; size has none",w:"Organ · information",q:"Can information theory quantify either half of this subject?",a:"One half precisely and the other not at all. Four gap genes carry about 4.1 bits of positional information per nucleus, giving a precision near one per cent of embryo length and transmitting 98.4 per cent of the maximum their own noise permits. Nobody has measured the bits of size information anywhere.",ev:"On this architecture there is nothing to measure. No sender, no receiver, no message. Position is transmitted and size is accumulated, which is why the one formalism that quantifies developmental specification has never been applied to size."},
+{id:74,c:34,l:2,r:0,s:"s",t:"Three regimes, and the boundary is L²/D",w:"Organ · the central result",q:"Why is position stored redundantly and magnitude stored nowhere?",a:"Because they are the same quantity at different scales. Below 1.6 micrometres a molecule can span the structure and rulers work. Between that and about a millimetre no ruler exists but diffusion crosses in minutes to hours, so coordination works. Above a millimetre neither is available and only monotone local accumulation remains.",ev:"Position is specified while the organism is small enough to coordinate; size is not, because by the time there is a size the organism is too large. The review's founding observation, carried for 180,000 words as a fact about biology, is arithmetic."},
+{id:75,c:34,l:3,r:0,s:"s",t:"A column is the worst topology",w:"Tissue · graph",q:"How does locality constrain what a cell can know?",a:"After t rounds a node gathers only its t-radius neighbourhood and nothing outside can reach it, so a cell whose behaviour depends on the organ total needs rounds equal to its distance from the far end. A ball of 34,000 cells has a diameter of 32. A chain of them has a diameter of 34,000.",ev:"The geometry that makes a bone long is the geometry that makes its length maximally unknowable. And the model hands its nodes the total count for free at the start, which is precisely what a growth plate lacks."},
+{id:76,c:35,l:6,r:0,s:"s",t:"Screening: 0.78 nm, contact only",w:"Molecular · electrostatics",q:"Electromagnetism is infinite-range. Is it, in the body?",a:"No. At physiological ionic strength the Debye length is 0.78 nanometres, so electrostatic interaction in extracellular fluid reaches less than a nanometre and no long-range force is available at all.",ev:"Which explains the review's most-repeated regularity instead of restating it. A reference acting at a distance needs a field, there is no field beyond a nanometre, and so every reference must be a contact property."},
+{id:77,c:35,l:7,r:0,s:"s",t:"A force law contains no length",w:"Atomic · general",q:"Can the fundamental forces supply a magnitude?",a:"None of them can, and the reason is general. Coulomb and van der Waals forms are pure functions of distance with no characteristic scale in them. Every length in the ladder is a force law combined with something that is not a force: with Planck's constant and an electron mass, with ionic strength, with a residue count, with a diffusion constant and a time.",ev:"The strong force acts at a femtometre, six orders below the smallest biological length, and sets which elements exist rather than how big anything is. The weak force's one proposed biological role is ten orders too small to matter."},
+{id:78,c:36,l:1,r:0,s:"s",t:"Cosmology has the same problem",w:"Organism · licence",q:"Is coordinate-while-small-then-expand an evasion or a known solution?",a:"A known solution. The microwave background is uniform across about thirty thousand regions that were never in causal contact, and no causal process can establish that homogeneity, so it has to be assumed as an initial condition. Inflation's answer is that the patch was causally connected before inflation and was then expanded apart.",ev:"A causal horizon is a coordination cap with light speed in place of diffusion. Two fields sharing nothing, one problem, one solution shape. It supplies no mechanism and it does establish that the form of explanation is one physics already requires."},
+{id:79,c:36,l:2,r:0,s:"o",t:"Read duration off a size distribution",w:"Organ · method",q:"Can any field measure the quantity this review cannot?",a:"Petrology does it routinely. A population balance gives a log-linear crystal size distribution whose negative slope measures the product of growth rate and mean age, and whose zero-size intercept is nucleation density. Size equals growth rate times residence time, and geologists invert it.",ev:"The first method an outside field has supplied, as distinct from an analogy, a theorem or a confirmation. The growth plate produces a measurable population of enlarging cells whose residence time is exactly what is unknown, and nobody has plotted them this way."},
+{id:80,c:37,l:1,r:0,s:"c",t:"Most convergences are one constraint",w:"Organism · audit",q:"How much does agreement across unrelated systems actually confirm?",a:"Less than recorded. Four systems sharing no machinery all show material references, and screening forbids anything else, so they share a cause. The architecture catalogue and the protrusion taxonomy are two draws from what one theorem permits. Four instances of length-from-non-lengths are one dimensional argument.",ev:"A common cause raises confidence in the claim and lowers the number of observations supporting it. These move in opposite directions and the review had only ever recorded the first."},
+{id:81,c:38,l:4,r:0,s:"s",t:"A comparator was affordable and not built",w:"Cell · the strongest test",q:"A cell crosses diffusively in seconds, so a comparator is possible. Does it use one?",a:"No. Bacteria are adders: they add a nearly fixed volume between birth and division rather than dividing at a fixed size. The mechanism is accumulation of a fixed number of division proteins under production proportional to volume growth, with the threshold molecule's total accumulation independent of birth size.",ev:"At organ scale a comparator is precluded and nothing is being chosen. Here it was available and was not taken, which makes this the strongest confirmation the architecture has received."},
+{id:82,c:38,l:5,r:0,s:"c",t:"Accumulation fails under competition",w:"Subcellular · qualification",q:"Is monotone accumulation sufficient on its own?",a:"Not when several structures share one pool. The rate equations become under-determined, subunits move between structures at no free-energy cost, identical structures fluctuate anticorrelatedly, and with unequal growth rates the faster grower takes everything. Stable control needs negative feedback between size and growth rate.",ev:"The first genuine qualification in 196,000 words. Still not a comparator, since each structure reads only its own rate, but more than accumulate-and-cross-a-threshold. Every system studied at length here had exactly one instance, so the condition never arose."},
+{id:83,c:39,l:5,r:0,s:"s",t:"Clathrin: a quantised size",w:"Subcellular · coats",q:"Do coated vesicles have a size distribution?",a:"They have peaks. Discrete diameters near 42, 60, 70 and 80 nanometres with intermediates detected rarely, proposed to follow fullerene-like cage geometry. A closed cage admits only certain configurations and nothing in between.",ev:"The integer-times-quantum structure implemented geometrically, and none of the existing architectures covers it. The clearest case of size without measurement in the whole review, and the only one where intermediate sizes are forbidden rather than unlikely."},
+{id:84,c:39,l:5,r:1,s:"c",t:"The centriole uses no ruler",w:"Subcellular · the exception",q:"A 500 nm cylinder with nine-fold symmetry, well inside the ruler band. Surely this one is ruled?",a:"It is not. Human cycling cells have no active monitoring system for centriole length, and mature functional centrioles range from about 330 to 600 nanometres within a population and sometimes within one cell. Length is an elongation-versus-capping balance and the mechanism is unknown.",ev:"So rulers are impossible above 1.6 micrometres and merely available below it. This was the case the framework most expected to confirm, which is why its failure weakens a prediction rather than lengthening a list."},
+{id:85,c:39,l:5,r:2,s:"s",t:"A nucleus minus the gate",w:"Subcellular · exclusome",q:"What happens to size regulation when a compartment loses its import machinery?",a:"It goes with it. The exclusome is a double-membrane compartment lacking nuclear pore complexes, and its focus size reflects how much DNA was delivered. The nucleus scales with cell size through one of the most robust ratios in cell biology; this scales with its cargo and nothing else.",ev:"Two double-membrane compartments in one cytoplasm, one gated and scaling, one ungated and not. And its unexplained drift to a single focus is what shared-pool competition predicts, with no fusion required."},
+{id:86,c:40,l:6,r:0,s:"s",t:"Architecture 7: quantised geometry",w:"Molecular · catalogue",q:"What produces a discrete set of sizes rather than a magnitude?",a:"A self-closing structure that admits only certain configurations. Nothing measures, nothing accumulates, nothing balances, and intermediate sizes are geometrically forbidden rather than merely rare.",ev:"The catalogue was built from systems producing lengths, volumes and masses. Asked for a discrete set it had nothing, and the gap was invisible for 200,000 words because the subject matter never asked."},
+{id:87,c:40,l:6,r:1,s:"s",t:"Architecture 8: steric self-blocking",w:"Molecular · catalogue",q:"What holds a count at exactly two?",a:"A product that physically occludes its own re-initiation. An engaged daughter structure blocks its mother from duplicating again, which is product-as-terminator acting sterically rather than by signalling.",ev:"Every other architecture sets a magnitude. A budget that empties, a stimulus consumed, a surface filled, a timer expired — each yields a quantity, and none yields two."}
 ];
-const E=[[1,2],[1,4],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8],[8,9],[8,10],[10,11],[10,12],[7,13],[11,13],[12,13],[6,13],[13,14],[14,15],[15,16],[16,17],[17,18],[16,19],[19,20],[16,21],[21,22],[15,23],[23,24],[23,25],[9,26],[26,27],[26,28],[29,9],[19,29],[27,30],[30,31],[30,32],[24,33],[33,34],[15,34],[15,35],[35,36],[36,37],[36,38],[38,39],[14,39],[39,40],[40,41],[41,42],[41,43],[43,44],[42,45],[37,46],[46,47],[41,47],[39,48],[48,49],[48,50],[49,50],[50,51],[51,52],[51,53],[53,54],[54,55],[53,56],[55,56],[54,57],[57,58],[51,59],[56,59],[4,59]];
-const DASH=new Set(["6-7","8-10","10-12","23-24","29-9","26-28","39-40","48-49","15-35","4-59"]);
+const E=[[1,2],[1,4],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8],[8,9],[8,10],[10,11],[10,12],[7,13],[11,13],[12,13],[6,13],[13,14],[14,15],[15,16],[16,17],[17,18],[16,19],[19,20],[16,21],[21,22],[15,23],[23,24],[23,25],[9,26],[26,27],[26,28],[29,9],[19,29],[27,30],[30,31],[30,32],[24,33],[33,34],[15,34],[15,35],[35,36],[36,37],[36,38],[38,39],[14,39],[39,40],[40,41],[41,42],[41,43],[43,44],[42,45],[37,46],[46,47],[41,47],[39,48],[48,49],[48,50],[49,50],[50,51],[51,52],[51,53],[53,54],[54,55],[53,56],[55,56],[54,57],[57,58],[51,59],[56,59],[4,59],[13,60],[60,61],[15,61],[41,62],[62,63],[63,65],[13,64],[64,65],[64,66],[42,66],[6,67],[44,67],[59,68],[68,69],[70,71],[56,71],[14,72],[72,65],[73,74],[66,74],[74,75],[74,70],[76,41],[74,76],[45,77],[76,77],[74,78],[63,79],[64,80],[74,80],[74,81],[81,82],[82,85],[83,86],[84,66],[87,86],[81,74],[71,70],[67,73]];
+const DASH=new Set(["6-7","8-10","10-12","23-24","29-9","26-28","39-40","48-49","15-35","4-59","60-61","68-69","62-63","64-80","84-66","70-71"]);
 const CS={e:"--eosin",c:"--amber",s:"--verdigris",o:"--haem"};
 const ST={e:"eliminated",c:"corrected",s:"survives",o:"open"};
 
@@ -331,7 +409,7 @@ const NW=140,NH=46,CW=158,RH=54,PX=124,PY=46;
 const maxR=L.map((_,i)=>Math.max(...N.filter(n=>n.l===i).map(n=>n.r),0));
 const bandH=maxR.map(m=>(m+1)*RH+12);
 const bandY=[];bandH.reduce((a,h,i)=>{bandY[i]=PY+a;return a+h;},0);
-const W=PX+27*CW+44, H=PY+bandH.reduce((a,b)=>a+b,0)+30;
+const W=PX+41*CW+44, H=PY+bandH.reduce((a,b)=>a+b,0)+30;
 const svg=document.getElementById("g");
 svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
 svg.setAttribute("width",W);svg.setAttribute("height",H);
@@ -348,7 +426,7 @@ L.forEach((name,i)=>{
   const t=el("text",{x:10,y:bandY[i]+15,class:"lvl-label"});t.textContent=name;svg.appendChild(t);
 });
 svg.appendChild(el("line",{x1:0,y1:bandY[7]+bandH[7],x2:W,y2:bandY[7]+bandH[7],stroke:cv("--rule"),"stroke-width":1}));
-["asked of the matrix","spatial & non-local","externalised","budget","register","immune","stroma","no referent","product","factors","homeostasis","gate & window","chain","terminus","measured","conserved","architectures","the reference","molecular","atomic terminus","division of labour","the terminator","forbidden","the class","anchors","effector","the route"].forEach((s,i)=>{
+["asked of the matrix","spatial & non-local","externalised","budget","register","immune","stroma","no referent","product","factors","homeostasis","gate & window","chain","terminus","measured","conserved","architectures","the reference","molecular","atomic terminus","division of labour","the terminator","forbidden","the class","anchors","effector","the route","measured noise","the frontier","length control","the ruler limit","a route","form","theorem","THREE REGIMES","caps","outward","audit","the cell","organelles","additions"].forEach((s,i)=>{
   const t=el("text",{x:PX+i*CW+NW/2,y:PY-14,class:"col-label","text-anchor":"middle"});t.textContent=s;svg.appendChild(t);
 });
 
@@ -405,7 +483,42 @@ function show(id){
   edgeEls.forEach(o=>o.path.classList.toggle("dim",o.a!==id&&o.b!==id));
 }
 
-const order=[1,2,3,4,5,6,7,8,10,13,14,15,16,17,19,23,24,26,27,29,30,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59];
+
+// ---- scale ladder: log axis from the Bohr radius to human stature ----
+(function(){
+  const sv=document.getElementById("ladder"); if(!sv) return;
+  const LW=1180, LH=270, ML=80, MR=48, AX=186;
+  const lo=Math.log10(0.0529e-3), hi=Math.log10(1.7e6);   // in um
+  const X=u=>ML+(Math.log10(u)-lo)/(hi-lo)*(LW-ML-MR);
+  sv.setAttribute("viewBox",`0 0 ${LW} ${LH}`); sv.setAttribute("width",LW); sv.setAttribute("height",LH);
+  const bands=[[0.0529e-3,1.6,"--eosin","I  rulers work"],[1.6,1000,"--verdigris","II  coordination works"],[1000,1.7e6,"--haem","III  accumulation only"]];
+  bands.forEach(([a,b,c,lab])=>{
+    sv.appendChild(el("rect",{x:X(a),y:58,width:X(b)-X(a),height:58,fill:cv(c),opacity:.13}));
+    const t=el("text",{x:(X(a)+X(b))/2,y:50,class:"col-label","text-anchor":"middle",fill:cv(c)});
+    t.textContent=lab; t.setAttribute("font-weight","600"); sv.appendChild(t);
+  });
+  sv.appendChild(el("line",{x1:ML,y1:AX,x2:LW-MR,y2:AX,stroke:cv("--rule"),"stroke-width":1.25}));
+  const caps=[[0.0529e-3,"Bohr radius","0.0529 nm","--amber"],[0.78e-3,"Debye screening","0.78 nm","--amber"],[1.6,"span cap","1.6 µm","--amber"],[1000,"coordination cap","~1 mm","--amber"]];
+  caps.forEach(([u,n,v,c],i)=>{
+    const an=i===0?"start":"middle";
+    sv.appendChild(el("line",{x1:X(u),y1:58,x2:X(u),y2:AX+8,stroke:cv(c),"stroke-width":1.6,"stroke-dasharray":"3 3"}));
+    const a=el("text",{x:X(u),y:132,class:"col-label","text-anchor":an,fill:cv(c)}); a.textContent=n; a.setAttribute("font-weight","600"); sv.appendChild(a);
+    const b=el("text",{x:X(u),y:145,class:"col-label","text-anchor":an,fill:cv(c)}); b.textContent=v; sv.appendChild(b);
+  });
+  const marks=[[0.055,"needle / hook",1],[0.042,"PND",0],[0.067,"D-period",2],[0.5,"centriole",0],[1.6,"thick filament",1],[12,"flagellum",0],[300,"growth plate",1],[500,"fly embryo",0],[50000,"tendon",1],[400000,"femur",0],[1.7e6,"stature",1]];
+  marks.forEach(([u,n,row])=>{
+    const y=AX, yy=AX+16+row*15;
+    sv.appendChild(el("circle",{cx:X(u),cy:y,r:3,fill:cv("--ink-2")}));
+    sv.appendChild(el("line",{x1:X(u),y1:y,x2:X(u),y2:yy-9,stroke:cv("--rule"),"stroke-width":1}));
+    const t=el("text",{x:X(u),y:yy,class:"col-label","text-anchor":"middle"}); t.textContent=n; sv.appendChild(t);
+  });
+  [[1e-3,"1 nm"],[1e-2,"10 nm"],[1,"1 µm"],[1e2,"100 µm"],[1e4,"1 cm"],[1e6,"1 m"]].forEach(([u,lab])=>{
+    const t=el("text",{x:X(u),y:AX-8,class:"col-label","text-anchor":"middle",opacity:.75}); t.textContent=lab; sv.appendChild(t);
+  });
+  const h=el("text",{x:ML,y:24,class:"lvl-label"}); h.textContent="SCALE  ·  logarithmic, seven decades"; sv.appendChild(h);
+})();
+
+const order=[1,2,3,4,5,6,7,8,10,13,14,15,16,17,19,23,24,26,27,29,30,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87];
 const spine=document.getElementById("spine");
 order.forEach(id=>{
   const n=by[id];

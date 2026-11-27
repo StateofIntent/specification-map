@@ -15,6 +15,23 @@ The search swept every level of the organism looking for a stored dimension. It
 found **executors at every level and a surveyor at none**: no mechanism
 represents a tissue's dimension or compares the achieved value against it.
 
+**The absence is now explained, and neither explanation is about biology.**
+
+- **It is a requirement, not a finding.** A program has a consistent
+  coordination-free distributed implementation if and only if it is monotonic,
+  and negation and universal quantification break monotonicity. *Has this
+  tissue reached its final size?* asserts that no further growth will occur — a
+  universally quantified negative over the whole tissue. So a tissue cannot
+  know its size is complete. It can only stop, and the catalogue of
+  architectures is exactly what the theorem permits.
+- **Position and magnitude are one quantity at two scales.** Below 1.6 µm a
+  molecule can span the structure and rulers work; up to about a millimetre no
+  ruler exists but diffusion crosses in minutes to hours, so coordination
+  works; above that neither is available and only monotone local accumulation
+  remains. The boundary is L²/D. Position is specified while the organism is
+  still small enough to coordinate; size is not, because by the time there is a
+  size the organism is too large.
+
 **But the dimension is not unspecified, and the first version of this page said
 otherwise.** It carried the exhaustion account alone — a dimension is what a
 process leaves behind when it stops, and it stops by running out. That explains
@@ -38,20 +55,36 @@ survive on the current page:
 
 ## What the page gained
 
-The map now runs the **whole descent and terminates**: **59 nodes across 8
-levels**, ending at a physical constant (the Bohr radius) rather than at another
-relocation — which closes the recursion instead of moving it. Four sections were
-added beyond the map and the elimination sequence:
+The map runs the **whole descent and terminates**: **87 nodes across 8 levels**
+and a **76-step elimination sequence** — up from 59 and 48 — ending at a
+physical constant rather than at another relocation, which closes the recursion
+instead of moving it. Of the 87, **56 survive, 12 are eliminated, 10 were
+corrected after being recorded, and 9 are open.**
 
-- **The current model** — the corrected account above, stated as the claim rather
-  than as a conclusion reached.
-- **The intervention ladder** — what each class of change actually buys, with its
-  durability: single-factor pushes, pharmacological and genetic terminator
-  removal, imposition of a total, and selection.
-- **The target class** — the ~10 latent-complex anchors the search narrowed to,
-  reached by three successive refutations rather than by accumulation.
-- **Three error classes** — the inquiry's own failure modes, kept because the
-  source treats its errors as results.
+- **A scale ladder** — a logarithmic axis over seven decades, from the Bohr
+  radius to human stature, with four physical caps marked on it: Bohr radius,
+  Debye screening, the 1.6 µm molecular span cap, and the ~1 mm coordination
+  cap. The three regimes above are read off it directly.
+- **The architecture catalogue is eight, not five** — and one of the eight
+  stores something. A timer keeps a duration, so the claim that these
+  architectures store nothing whatever is false for one of them. Two more were
+  added for questions the catalogue had no answer to at all: **quantised
+  geometry**, for a discrete set of sizes rather than a magnitude, and **steric
+  self-blocking**, for a count held at exactly two.
+- **Form and size came apart** — the inquiry pursued them as one problem and
+  produced a theory of size plus four scattered instances on form. They are
+  formally different, and the dimensional argument says which is tractable: a
+  direction is dimensionless, so the span cap does not apply to it.
+- **The terminus is marked eliminated, not survived** — domain fold length,
+  rise per residue, peptide bond geometry, Bohr radius at 0.0529 nm. The first
+  closed chain in the inquiry, and it closes without yielding anything
+  biological: the quantum of length is atomic and the biology is entirely in
+  the integer.
+
+The four sections added earlier are still there — **the current model**, **the
+intervention ladder**, **the target class**, and **three error classes**, the
+last kept because the source treats its own errors as results — joined by **the
+architecture catalogue** and **what the cell does**.
 
 ## How to read it
 
@@ -77,15 +110,17 @@ organism, or one lineage. The product architecture in particular fits the cases
 it was built from, and insect imaginal discs are a live counterexample: given
 roughly twenty extra hours of growth they come out the same size.
 
-Built from a **~145,000-word** adversarial synthesis held outside this
-repository. **That figure is the source's own and moves with every revision** —
-it was ~91,000 when this page was first built, and the source is revised **in
-place** rather than appended to, so any local reading of it goes stale.
+Built from a **204,000-word** adversarial synthesis carrying **124 falsifiable
+items**, held outside this repository. **That figure is the source's own and
+moves with every revision** — it was ~91,000 when this page was first built and
+~147,000 at the previous one, and the source is revised **in place** rather than
+appended to, so any local reading of it goes stale.
 
 ## Layout
 
 ```
-site/index.html   the whole page — CSS tokens, node data (N), edges (E), layout script
+site/index.html   the whole page — CSS tokens, node data (N), edges (E), dashed-edge
+                  set (DASH), the graph renderer and the scale ladder's own renderer
 site/.nojekyll    serve the bytes as committed; no Jekyll rewriting
 .github/workflows/pages.yml
 ```
