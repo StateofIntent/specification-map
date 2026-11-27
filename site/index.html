@@ -8,7 +8,7 @@
      SPECIFICATION MAP v4 — standalone build
      A reasoning map of an adversarial inquiry into how biological
      tissue specifies absolute size, position and dimension.
-     Built from a 204,000-word synthesis carrying 124 falsifiable items.
+     Built from a 281,542-word synthesis carrying 261 falsifiable items.
 
      THESIS. No mechanism represents a tissue's dimension or compares
      the achieved value against it — and that is a requirement on any
@@ -45,13 +45,7 @@
        #ladder has its own sizing; the min-width rule is scoped to #g
        so the ladder is not stretched to the graph's width.
      ============================================================ -->
-<style>
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;padding:0}
-img{max-width:100%}
-[hidden]{display:none!important}
-</style>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: stratigraphic bands — biological level on the vertical, inquiry order on the horizontal.
@@ -141,28 +135,47 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
   <h1>Specification Map</h1>
   <p class="thesis">No mechanism represents a tissue’s dimension or compares the achieved value against it — and that is not a fact about biology but a requirement on any system built the way this one is. Below 1.6&nbsp;µm a molecule can span a structure and rulers work. Up to about a millimetre diffusion crosses fast enough to coordinate. Above that, neither is available, and only monotone local accumulation remains. <strong>Position is specified while the organism is small enough to coordinate. Size is not, because by the time there is a size the organism is too large.</strong></p>
   <div class="meta">
-    <span>87 nodes · 8 levels</span>
+    <span>98 nodes · 8 levels</span>
     <span>Worked example: the limb segment</span>
-    <span>Four physical caps</span>
+    <span>Five physical caps</span>
     <span>Eight architectures</span>
     <span>Click any node for its reasoning</span>
   </div>
 </header>
 
 <h2>Three regimes</h2>
-<p class="sub">Two caps, each computable from constants, partition the entire subject. Everything the inquiry found about where a mechanism can live follows from where a structure sits on this line.</p>
+<p class="sub">Two caps, each computable from constants, partition the entire subject. Everything the inquiry found about where a mechanism can live follows from where a structure sits on this line. <strong>The upper boundary has since been shown to be a single wall rather than two independent limits:</strong> the largest available material reference and the coordination cap are <em>the same equation</em>, L&nbsp;=&nbsp;&radic;(D&middot;t), differing only in which time is substituted.</p>
 
 <div class="scroller" style="overflow-x:auto;background:transparent;border-color:var(--rule)"><svg id="ladder" role="img" aria-label="Logarithmic scale ladder from the Bohr radius to human stature, marking four physical caps and three regimes"></svg></div>
 
 <div class="grid2" style="margin-top:1.2rem">
   <div class="card"><h4>Regime I &mdash; below 1.6 &micro;m</h4><p><strong>A molecule can span it, so rulers work.</strong> Secretion needle 55&nbsp;nm, flagellar hook 55&nbsp;nm, thick filament 1.6&nbsp;&micro;m. But rulers are <em>permitted</em> here, not required &mdash; the centriole is a 500&nbsp;nm structure that uses a capping balance and varies two-fold.</p></div>
-  <div class="card"><h4>Regime II &mdash; 1.6 &micro;m to ~1 mm</h4><p><strong>No ruler, but diffusion crosses in minutes.</strong> The fly embryo is 500&nbsp;&micro;m and crosses in 41.7&nbsp;minutes against a 50&ndash;60&nbsp;minute nuclear cycle. This is where positional information is measured, and where a cell could afford a comparator.</p></div>
-  <div class="card"><h4>Regime III &mdash; above ~1 mm</h4><p><strong>Neither.</strong> Diffusion crosses a femur in 51&nbsp;years and a standing human in 918. A comparator at organ scale is not missing from the evidence &mdash; it is <em>precluded</em>, and the number follows from two constants.</p></div>
+  <div class="card"><h4>Regime II &mdash; 1.6 &micro;m to ~1 mm</h4><p><strong>No ruler, but diffusion crosses in minutes &mdash; and diffusion itself supplies a reference here.</strong> The fly embryo is 500&nbsp;&micro;m and crosses in 41.7&nbsp;minutes against a 50&ndash;60&nbsp;minute nuclear cycle. This is also the only band holding a reference whose inputs contain <em>no length at all</em>: &lambda;&nbsp;=&nbsp;&radic;(D/k), validated in the Min system at <strong>1.58&nbsp;&micro;m against ~1.5&nbsp;&micro;m observed</strong>. That it lands beside the 1.6&nbsp;&micro;m span cap is a numerical coincidence and not a shared derivation &mdash; one is a myosin tail, the other a diffusion length. It remains where positional information is measured, and where a cell could afford a comparator.</p></div>
+  <div class="card"><h4>Regime III &mdash; above ~1 mm</h4><p><strong>Neither.</strong> Diffusion crosses a femur in 51&nbsp;years and a standing human in 918. A comparator at organ scale is not missing from the evidence &mdash; it is <em>precluded</em>, and the number follows from two constants. <strong>The reference route stops here for the same reason:</strong> &lambda;&nbsp;=&nbsp;&radic;(D&middot;&tau;) reaches a millimetre only at &tau;&nbsp;&asymp;&nbsp;5.6&nbsp;hours, which is the coordination time itself.</p></div>
   <div class="card"><h4>What remains in Regime III</h4><p><strong>Monotone local accumulation, and nothing else.</strong> A coordination-free system can implement a program if and only if it is monotonic, and <em>has this reached final size</em> is a universally quantified negative. <strong>A tissue cannot know it is finished. It can only stop.</strong></p></div>
 </div>
 
+<h2>From an absence to a bounded positive</h2>
+<p class="sub">The largest single correction this map has carried. The central result was being stated in two inequivalent ways that were used interchangeably, and one of them is false.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Statement</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><strong>(a)</strong> No mechanism compares an accumulated dimension against a stored target.</td><td><strong style="color:var(--verdigris)">Survives.</strong> Every architecture stops something; none reports, and no band on the map holds a stored dimension.</td></tr>
+<tr><td><strong>(b)</strong> No mechanism produces an absolute, non-scaled length above the molecular range.</td><td><strong style="color:var(--eosin)">False.</strong> &lambda;&nbsp;=&nbsp;&radic;(D&middot;&tau;) does exactly that &mdash; validated at 1.58&nbsp;&micro;m, absolute rather than scaled.</td></tr>
+</tbody></table></div>
+
+<p>The two were never distinguished because they were co-extensive over whatever had been catalogued when each was written, so no passage read as a strengthening at the time it was written. <strong>(b) is withdrawn wherever it appeared.</strong></p>
+
+<div class="grid2" style="margin-top:1.2rem">
+  <div class="card"><h4>What changed in kind</h4><p>The conclusion was an <em>empirical absence</em> across an exhaustive search. It is now <strong>one route, derived</strong> &mdash; with a mechanism, a validation, and a bound that follows from an argument rather than from an absence of counterexamples. A bounded positive is a different object from an absence.</p></div>
+  <div class="card"><h4>What did not change</h4><p>The ceiling barely moved in magnitude: the ladder already carried a coordination rung at 0.5&ndash;1&nbsp;mm. What changed is its character, from <em>nothing was found above this</em> to <strong>nothing can exist above this, and here is why</strong>.</p></div>
+  <div class="card"><h4>Size and form are nested, not identical</h4><p>Form needs only the dimensionless ratio and no reference. Size needs ratio <strong>&times;</strong> reference. &radic;(D&middot;t) is a reference, and form never uses one &mdash; so this is <strong>the first mechanism in the inquiry specific to magnitude</strong>, and the first asymmetry in size&rsquo;s favour.</p></div>
+  <div class="card"><h4>What is still conditional</h4><p>The route is <em>measured</em> only at 1.6&nbsp;&micro;m. Its extension toward a millimetre is a dimensional argument plus degradation rates never measured alongside a wavelength. The angelfish, the sole evidence for macroscopic reach, has no spacing published in millimetres.</p></div>
+</div>
+
 <h2>The map</h2>
-<p class="sub">Eighty-seven findings in the order they were reached, read left to right. Vertical position is the biological level at which an object actually lives. Horizontal position is the order of the inquiry. Most eliminations were <em>level errors</em> — a question asked at a level where it was malformed, which became well-posed one level down. The map now runs the whole descent, and the descent terminates: the bottom band holds a physical constant rather than another relocation.</p>
+<p class="sub">Ninety-eight findings in the order they were reached, read left to right. Vertical position is the biological level at which an object actually lives. Horizontal position is the order of the inquiry. Most eliminations were <em>level errors</em> — a question asked at a level where it was malformed, which became well-posed one level down. The map now runs the whole descent, and the descent terminates: the bottom band holds a physical constant rather than another relocation.</p>
 
 <div class="legend">
   <span><i class="sw" style="background:var(--eosin)"></i>eliminated</span>
@@ -177,7 +190,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
 
 <div class="panel" id="panel">
   <div class="tag" style="color:var(--ink-2)">At rest</div>
-  <h3>Eight levels, one absence — and one closed chain</h3>
+  <h3>Eight levels, one absence — one closed chain, and one bounded route</h3>
   <div class="where">operator → organism → organ → tissue → cell → subcellular → molecular → atomic</div>
   <p>Every band on this map holds something that <em>does</em> work: a crew that deposits matrix, a gate that decides what gets built, a budget that runs out, a vasculature that permits outgrowth, a positional memory held across four different media. Not one band holds a stored dimension, and twelve catalogued conserved quantities are all per-unit values, ratios or functional totals — never an absolute linear dimension.</p>
   <p><strong>The asymmetry is the result.</strong> Magnitude is stored in no medium at all; position is stored redundantly, in at least four — chromatin marks and a cell-surface gradient for one axis, a self-sustaining circuit for another, in the same animal. So <em>where is position stored</em> was never a question with one answer, while <em>where is magnitude stored</em> has none.</p>
@@ -246,7 +259,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
 <tbody>
 <tr><td><code>product</code></td><td>Whatever the factor arithmetic yields when the process runs</td><td>May be a count, a mass or a volume — not necessarily a length</td></tr>
 <tr><td><code>dimension</code></td><td>A product whose units are length — the per-unit value times the multiplicity</td><td>It is never stored, read or compared. But it is <em>implied</em>: an open-loop output of closed-loop inputs is still controlled</td></tr>
-<tr><td><code>reference</code></td><td><strong>A material property of a protein</strong> — a force–extension curve, a sensor threshold, an affinity hierarchy, an extensibility limit</td><td>Holds no number and performs no comparison. Sequence-encoded, so it moves when the sequence does</td></tr>
+<tr><td><code>reference</code></td><td><strong>A material property of a protein</strong> — a force–extension curve, a sensor threshold, an affinity hierarchy, an extensibility limit. <strong>Or, in one case, not a protein property at all:</strong> the diffusion length √(D·τ), whose inputs contain no length</td><td>Holds no number and performs no comparison. Sequence-encoded, so it moves when the sequence does</td></tr>
 <tr><td><code>absolute scale</code></td><td>Sequence <em>periodicity</em> × a molecular increment — about 43 nm per titin super-repeat, 67 nm per collagen fibril period</td><td>Not the molecule’s total length. The collagen period comes from interaction energy minima, not division</td></tr>
 <tr><td><code>ratio</code></td><td>What mechanics supplies, and all it can supply: elasticity contains no intrinsic length</td><td>Cannot select a size. The uniform dilation mode is neutrally stable — a growth factor, not an absolute size</td></tr>
 <tr><td><code>position</code></td><td><strong>Stored, and redundantly</strong> — chromatin marks, a bistable circuit, a cell-surface gradient, bioelectric state</td><td>Not one quantity: separate axes sit in separate media, in the same cells</td></tr>
@@ -398,10 +411,21 @@ const N=[
 {id:84,c:39,l:5,r:1,s:"c",t:"The centriole uses no ruler",w:"Subcellular · the exception",q:"A 500 nm cylinder with nine-fold symmetry, well inside the ruler band. Surely this one is ruled?",a:"It is not. Human cycling cells have no active monitoring system for centriole length, and mature functional centrioles range from about 330 to 600 nanometres within a population and sometimes within one cell. Length is an elongation-versus-capping balance and the mechanism is unknown.",ev:"So rulers are impossible above 1.6 micrometres and merely available below it. This was the case the framework most expected to confirm, which is why its failure weakens a prediction rather than lengthening a list."},
 {id:85,c:39,l:5,r:2,s:"s",t:"A nucleus minus the gate",w:"Subcellular · exclusome",q:"What happens to size regulation when a compartment loses its import machinery?",a:"It goes with it. The exclusome is a double-membrane compartment lacking nuclear pore complexes, and its focus size reflects how much DNA was delivered. The nucleus scales with cell size through one of the most robust ratios in cell biology; this scales with its cargo and nothing else.",ev:"Two double-membrane compartments in one cytoplasm, one gated and scaling, one ungated and not. And its unexplained drift to a single focus is what shared-pool competition predicts, with no fusion required."},
 {id:86,c:40,l:6,r:0,s:"s",t:"Architecture 7: quantised geometry",w:"Molecular · catalogue",q:"What produces a discrete set of sizes rather than a magnitude?",a:"A self-closing structure that admits only certain configurations. Nothing measures, nothing accumulates, nothing balances, and intermediate sizes are geometrically forbidden rather than merely rare.",ev:"The catalogue was built from systems producing lengths, volumes and masses. Asked for a discrete set it had nothing, and the gap was invisible for 200,000 words because the subject matter never asked."},
-{id:87,c:40,l:6,r:1,s:"s",t:"Architecture 8: steric self-blocking",w:"Molecular · catalogue",q:"What holds a count at exactly two?",a:"A product that physically occludes its own re-initiation. An engaged daughter structure blocks its mother from duplicating again, which is product-as-terminator acting sterically rather than by signalling.",ev:"Every other architecture sets a magnitude. A budget that empties, a stimulus consumed, a surface filled, a timer expired — each yields a quantity, and none yields two."}
+{id:87,c:40,l:6,r:1,s:"s",t:"Architecture 8: steric self-blocking",w:"Molecular · catalogue",q:"What holds a count at exactly two?",a:"A product that physically occludes its own re-initiation. An engaged daughter structure blocks its mother from duplicating again, which is product-as-terminator acting sterically rather than by signalling.",ev:"Every other architecture sets a magnitude. A budget that empties, a stimulus consumed, a surface filled, a timer expired — each yields a quantity, and none yields two."},
+{id:88,c:41,l:3,r:0,s:"e",t:"The conserved-ratio test fails",w:"Tissue · growth plate",q:"If size is reference × ratio, is the ratio the conserved factor?",a:"No, and it is the factor that varies most. Across three comparisons where both were measured — mouse metacarpal against tibia, jerboa against mouse, loaded against control rat vertebra — the count varies in three of three and the per-cell increment is conserved in one of three.",ev:"A specification is the invariant by definition, so the dimensionless factor cannot be it. The conserved factor is the material one: initial chondrocyte height does not move under compression or distraction, p = 0.09 and 0.62. The decomposition is an identity with its factors on the wrong sides."},
+{id:89,c:41,l:2,r:1,s:"s",t:"A duration, not a length",w:"Organ · what actually differs",q:"What distinguishes a phalanx from a femur?",a:"When the plate stops. Mouse epiphyseal fusion runs about three weeks for a phalanx, four for a metacarpal, and tibia and femur are still unfused at twelve. Final length is the integral of a rate over a depletion time.",ev:"Differential senescence of a finite progenitor pool. That is architecture 1, a consumable stock, and a stock specifies a total and never a length. The strongest remaining candidate for a hidden comparator in a vertebrate tissue sets its size by exhaustion timing."},
+{id:90,c:41,l:1,r:2,s:"e",t:"Gain per level is unbounded",w:"Organism · refuted prediction",q:"Must the multiplier per level of organisation be bounded, perhaps 10 to 100 times?",a:"No. Multipliers of ten thousand to two hundred thousand occur freely, and the two largest deliver precisions differing thirteenfold: 0.54 per cent for the limb against about 7 per cent for loop extrusion.",ev:"Magnitude carries no information about precision. What does is the multiplier statistics — a copied multiplier beats one over root N by fifteenfold for the collagen period count, a counted one equals it, and a ratioed one is 33 to 100 times worse, because a ratio carries the sum of its terms fractional variances rather than their mean."},
+{id:91,c:42,l:6,r:0,s:"s",t:"The energy route re-derives the cap",w:"Molecular · dimensional currency",q:"Can a length be built from an energy and a force instead?",a:"Yes, and it comes out molecular. ATP under cellular conditions is about 86 piconewton-nanometres, kinesin stalls near 6 piconewtons, and the quotient is about 14 nanometres against a measured step of 8.2.",ev:"A third independent derivation of the reference ceiling, after Debye screening at 0.78 nanometres and polymer rigidity at about 100. It lands below both, so the cap is overdetermined and no longer rests on any single argument. Power is not independent: force divided into it yields a velocity, so it still needs a time."},
+{id:92,c:42,l:3,r:1,s:"e",t:"The time route is refuted by experiment",w:"Tissue · somitogenesis",q:"Biology has precise clocks. Does length equal velocity times time?",a:"No. In size-reduced zebrafish embryos the clock period and the axis elongation speed were both unchanged, with 95 per cent confidence intervals on the differences including zero, while somite size fell and the count held at 33 and 33.",ev:"Both factors of the product were held constant by the embryo while the product changed, so the length is not the product. What is specified is the somite to presomitic-mesoderm ratio, 0.172 with a CV of 0.13 — a dimensionless fraction of a length that already exists, with absolute size inherited."},
+{id:93,c:43,l:4,r:0,s:"s",t:"Temporal precision does not convert",w:"Cell · the direct demonstration",q:"Is the obstacle the attainable precision or the missing reference?",a:"The missing reference. The mouse presomitic mesoderm holds its cell-cycle duration to a CV of 0.02, the tightest duration anywhere in this inquiry, against 0.19 in the tailbud and 0.16 in the somite — one step upstream of a 13 per cent ratio and a size that is not specified at all.",ev:"The clock precision is not degraded in transit. It is never consulted, because the length is computed as a proportion of another length rather than as a product of a rate and a duration. Temporal precision is available and the architecture does not use it to make a length."},
+{id:94,c:43,l:6,r:1,s:"e",t:"Three inversions of space are form",w:"Molecular · adjudicated",q:"Do a fractal dimension, a phase space or a latent space supply a magnitude?",a:"None of them. Scale invariance is the absence of a characteristic length and a truncated fractal needs two cutoffs supplied from outside; a latent coordinate is dimensionless, so its decoder must contain a length; criticality converts genuinely but through a material prefactor.",ev:"All three are dimensionless objects, hence transportable across levels, hence specifications of form. The criticality converter is the instructive case: the exponent is measured at 2.0 plus or minus 0.1 and the prefactor is still a material correlation length, so it amplifies a reference instead of replacing one."},
+{id:95,c:44,l:5,r:0,s:"o",t:"A length from no length",w:"Subcellular · the one exception",q:"Is there any construction whose inputs include no length at all?",a:"One. The diffusion length root of D over k has dimensions of length while containing no length among its inputs, and its square root damps input error rather than compounding it, giving a CV of half the root of the summed input variances.",ev:"Every other reference in the catalogue requires a dimensionful length: Debye screening, the persistence length, the criticality prefactor, the force in the energy route. This is the only one that does not, and it is the first mechanism found that belongs to magnitude rather than being shared with form."},
+{id:96,c:44,l:5,r:1,s:"s",t:"Validated in the Min system",w:"Subcellular · the measurement",q:"Does the diffusion length predict an observed spacing where neither input was fitted to it?",a:"Yes, to about 5 per cent. MinD diffuses at 2.5 square micrometres per second in vivo and its nucleotide-exchange time is 1 second, giving a decay length of 1.58 micrometres against an observed polar-zone half-spacing of about 1.5.",ev:"The only system located with an independently measured diffusion constant and an independently measured spacing. The reach beyond this is conditional: the reported 224 to 707 micrometres rested on rates that have never been measured alongside a wavelength, and was retracted."},
+{id:97,c:45,l:2,r:0,s:"s",t:"The two caps are one wall",w:"Organ · the derivation",q:"Why do the largest material reference and the coordination cap agree?",a:"Because they are the same equation. The coordination limit is L as the root of D times t with the coordination time, and the reciprocal-space reference is the root of D times tau with the reaction time. Reaching a millimetre at 50 square micrometres per second needs tau of about 5.6 hours, which is that coordination time.",ev:"The route cannot exceed the cap, because exceeding it requires a reaction slower than the coordination time, at which point the pattern takes longer to form than the tissue has to form it. Two rungs of the ladder collapse into one diffusion length at two timescales, and the ceiling becomes a derivation rather than an absence of counterexamples."},
+{id:98,c:45,l:1,r:1,s:"o",t:"Spacing held, count free",w:"Organism · reference not periodicity",q:"Does the mechanism set an absolute magnitude or only a spacing?",a:"An absolute magnitude. In Pomacanthus the stripe count runs 3, 6 and 12 at two, six and twelve months with new stripes inserted between existing ones, and the spacing stays stable while the domain grows exponentially.",ev:"The exact inverse of the somite result, where the count held and the size scaled. It is the only case in this inquiry where a dimensional quantity is conserved while a dimensionless one varies, and the physics literature discards static Turing patterning for precisely this lack of scalability, which is the one property a reference requires. No spacing is published in millimetres, so the claim is qualitative."}
 ];
-const E=[[1,2],[1,4],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8],[8,9],[8,10],[10,11],[10,12],[7,13],[11,13],[12,13],[6,13],[13,14],[14,15],[15,16],[16,17],[17,18],[16,19],[19,20],[16,21],[21,22],[15,23],[23,24],[23,25],[9,26],[26,27],[26,28],[29,9],[19,29],[27,30],[30,31],[30,32],[24,33],[33,34],[15,34],[15,35],[35,36],[36,37],[36,38],[38,39],[14,39],[39,40],[40,41],[41,42],[41,43],[43,44],[42,45],[37,46],[46,47],[41,47],[39,48],[48,49],[48,50],[49,50],[50,51],[51,52],[51,53],[53,54],[54,55],[53,56],[55,56],[54,57],[57,58],[51,59],[56,59],[4,59],[13,60],[60,61],[15,61],[41,62],[62,63],[63,65],[13,64],[64,65],[64,66],[42,66],[6,67],[44,67],[59,68],[68,69],[70,71],[56,71],[14,72],[72,65],[73,74],[66,74],[74,75],[74,70],[76,41],[74,76],[45,77],[76,77],[74,78],[63,79],[64,80],[74,80],[74,81],[81,82],[82,85],[83,86],[84,66],[87,86],[81,74],[71,70],[67,73]];
-const DASH=new Set(["6-7","8-10","10-12","23-24","29-9","26-28","39-40","48-49","15-35","4-59","60-61","68-69","62-63","64-80","84-66","70-71"]);
+const E=[[1,2],[1,4],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8],[8,9],[8,10],[10,11],[10,12],[7,13],[11,13],[12,13],[6,13],[13,14],[14,15],[15,16],[16,17],[17,18],[16,19],[19,20],[16,21],[21,22],[15,23],[23,24],[23,25],[9,26],[26,27],[26,28],[29,9],[19,29],[27,30],[30,31],[30,32],[24,33],[33,34],[15,34],[15,35],[35,36],[36,37],[36,38],[38,39],[14,39],[39,40],[40,41],[41,42],[41,43],[43,44],[42,45],[37,46],[46,47],[41,47],[39,48],[48,49],[48,50],[49,50],[50,51],[51,52],[51,53],[53,54],[54,55],[53,56],[55,56],[54,57],[57,58],[51,59],[56,59],[4,59],[13,60],[60,61],[15,61],[41,62],[62,63],[63,65],[13,64],[64,65],[64,66],[42,66],[6,67],[44,67],[59,68],[68,69],[70,71],[56,71],[14,72],[72,65],[73,74],[66,74],[74,75],[74,70],[76,41],[74,76],[45,77],[76,77],[74,78],[63,79],[64,80],[74,80],[74,81],[81,82],[82,85],[83,86],[84,66],[87,86],[81,74],[71,70],[67,73],[74,88],[88,89],[88,90],[90,91],[91,92],[92,93],[92,94],[94,95],[95,96],[96,97],[97,74],[95,98],[98,96]];
+const DASH=new Set(["6-7","8-10","10-12","23-24","29-9","26-28","39-40","48-49","15-35","4-59","60-61","68-69","62-63","64-80","84-66","70-71","97-74","88-90","92-94"]);
 const CS={e:"--eosin",c:"--amber",s:"--verdigris",o:"--haem"};
 const ST={e:"eliminated",c:"corrected",s:"survives",o:"open"};
 
@@ -491,21 +515,21 @@ function show(id){
   const lo=Math.log10(0.0529e-3), hi=Math.log10(1.7e6);   // in um
   const X=u=>ML+(Math.log10(u)-lo)/(hi-lo)*(LW-ML-MR);
   sv.setAttribute("viewBox",`0 0 ${LW} ${LH}`); sv.setAttribute("width",LW); sv.setAttribute("height",LH);
-  const bands=[[0.0529e-3,1.6,"--eosin","I  rulers work"],[1.6,1000,"--verdigris","II  coordination works"],[1000,1.7e6,"--haem","III  accumulation only"]];
+  const bands=[[0.0529e-3,1.6,"--eosin","I  rulers work"],[1.6,1000,"--verdigris","II  coordination + √(D·τ)"],[1000,1.7e6,"--haem","III  accumulation only"]];
   bands.forEach(([a,b,c,lab])=>{
     sv.appendChild(el("rect",{x:X(a),y:58,width:X(b)-X(a),height:58,fill:cv(c),opacity:.13}));
     const t=el("text",{x:(X(a)+X(b))/2,y:50,class:"col-label","text-anchor":"middle",fill:cv(c)});
     t.textContent=lab; t.setAttribute("font-weight","600"); sv.appendChild(t);
   });
   sv.appendChild(el("line",{x1:ML,y1:AX,x2:LW-MR,y2:AX,stroke:cv("--rule"),"stroke-width":1.25}));
-  const caps=[[0.0529e-3,"Bohr radius","0.0529 nm","--amber"],[0.78e-3,"Debye screening","0.78 nm","--amber"],[1.6,"span cap","1.6 µm","--amber"],[1000,"coordination cap","~1 mm","--amber"]];
+  const caps=[[0.0529e-3,"Bohr radius","0.0529 nm","--amber"],[0.78e-3,"Debye screening","0.78 nm","--amber"],[0.014,"energy route E/F","~14 nm","--amber"],[1.6,"span cap","1.6 µm","--amber"],[1000,"one wall √(D·t)","~1 mm","--verdigris"]];
   caps.forEach(([u,n,v,c],i)=>{
     const an=i===0?"start":"middle";
     sv.appendChild(el("line",{x1:X(u),y1:58,x2:X(u),y2:AX+8,stroke:cv(c),"stroke-width":1.6,"stroke-dasharray":"3 3"}));
     const a=el("text",{x:X(u),y:132,class:"col-label","text-anchor":an,fill:cv(c)}); a.textContent=n; a.setAttribute("font-weight","600"); sv.appendChild(a);
     const b=el("text",{x:X(u),y:145,class:"col-label","text-anchor":an,fill:cv(c)}); b.textContent=v; sv.appendChild(b);
   });
-  const marks=[[0.055,"needle / hook",1],[0.042,"PND",0],[0.067,"D-period",2],[0.5,"centriole",0],[1.6,"thick filament",1],[12,"flagellum",0],[300,"growth plate",1],[500,"fly embryo",0],[50000,"tendon",1],[400000,"femur",0],[1.7e6,"stature",1]];
+  const marks=[[0.055,"needle / hook",1],[0.042,"PND",0],[0.0082,"kinesin step",2],[0.067,"D-period",2],[0.5,"centriole",0],[1.5,"Min √(Dτ)",2],[1.6,"thick filament",1],[12,"flagellum",0],[300,"growth plate",1],[500,"fly embryo",0],[50000,"tendon",1],[400000,"femur",0],[1.7e6,"stature",1]];
   marks.forEach(([u,n,row])=>{
     const y=AX, yy=AX+16+row*15;
     sv.appendChild(el("circle",{cx:X(u),cy:y,r:3,fill:cv("--ink-2")}));
@@ -518,7 +542,7 @@ function show(id){
   const h=el("text",{x:ML,y:24,class:"lvl-label"}); h.textContent="SCALE  ·  logarithmic, seven decades"; sv.appendChild(h);
 })();
 
-const order=[1,2,3,4,5,6,7,8,10,13,14,15,16,17,19,23,24,26,27,29,30,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87];
+const order=[1,2,3,4,5,6,7,8,10,13,14,15,16,17,19,23,24,26,27,29,30,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98];
 const spine=document.getElementById("spine");
 order.forEach(id=>{
   const n=by[id];
@@ -528,6 +552,7 @@ order.forEach(id=>{
   spine.appendChild(li);
 });
 </script>
+
 
 </body>
 </html>

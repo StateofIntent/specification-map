@@ -55,16 +55,22 @@ survive on the current page:
 
 ## What the page gained
 
-The map runs the **whole descent and terminates**: **87 nodes across 8 levels**
-and a **76-step elimination sequence** — up from 59 and 48 — ending at a
+The map runs the **whole descent and terminates**: **98 nodes across 8 levels**
+and an **87-step elimination sequence** — up from 87 and 76 — ending at a
 physical constant rather than at another relocation, which closes the recursion
-instead of moving it. Of the 87, **56 survive, 12 are eliminated, 10 were
-corrected after being recorded, and 9 are open.**
+instead of moving it. Of the 98, **61 survive, 16 are eliminated, 10 were
+corrected after being recorded, and 11 are open.**
 
 - **A scale ladder** — a logarithmic axis over seven decades, from the Bohr
-  radius to human stature, with four physical caps marked on it: Bohr radius,
-  Debye screening, the 1.6 µm molecular span cap, and the ~1 mm coordination
-  cap. The three regimes above are read off it directly.
+  radius to human stature, with five physical caps marked on it: Bohr radius,
+  Debye screening, the **energy route E/F at ~14 nm**, the 1.6 µm molecular
+  span cap, and the ~1 mm wall. The three regimes above are read off it
+  directly. **The energy rung is new and it is a third independent derivation
+  of the same ceiling** — ATP over a motor stall force is a molecular energy
+  divided by a molecular force, so the quotient is necessarily a molecular
+  length. **And the top rung is now labelled as one wall rather than two:**
+  the largest available reference and the coordination limit are √(D·t)
+  evaluated at two timescales, which is why they were always the same number.
 - **The architecture catalogue is eight, not five** — and one of the eight
   stores something. A timer keeps a duration, so the claim that these
   architectures store nothing whatever is false for one of them. Two more were
