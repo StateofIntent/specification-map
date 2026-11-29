@@ -55,11 +55,11 @@ survive on the current page:
 
 ## What the page gained
 
-The map runs the **whole descent and terminates**: **98 nodes across 8 levels**
-and an **87-step elimination sequence** — up from 87 and 76 — ending at a
+The map runs the **whole descent and terminates**: **116 nodes across 8 levels**
+and a **103-step elimination sequence** — up from 87, 87 and 76 — ending at a
 physical constant rather than at another relocation, which closes the recursion
-instead of moving it. Of the 98, **61 survive, 16 are eliminated, 10 were
-corrected after being recorded, and 11 are open.**
+instead of moving it. Of the 116, **73 survive, 17 are eliminated, 13 were
+corrected after being recorded, and 13 are open.**
 
 - **A scale ladder** — a logarithmic axis over seven decades, from the Bohr
   radius to human stature, with five physical caps marked on it: Bohr radius,
