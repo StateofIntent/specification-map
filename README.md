@@ -4,10 +4,22 @@ A reasoning map of an adversarial inquiry into **how biological form, size and
 regeneration are specified** — and, more precisely, into where the thing that
 stores a dimension turned out not to be.
 
-**One page, no build step, no dependencies.** `site/index.html` is the whole
-site: hand-authored HTML with inline SVG, laid out by a small script at load
-time. Fonts come from Google Fonts; remove that one `<link>` and the page falls
-back to system faces and still works.
+**Two pages, no build step, no dependencies.** Both are hand-authored HTML with
+inline SVG; the map is laid out by a small script at load time, the model needs
+no script at all. Fonts come from Google Fonts; remove that one `<link>` and
+either page falls back to system faces and still works.
+
+| Page | What it is |
+| --- | --- |
+| [`site/index.html`](site/index.html) | **The map.** 116 nodes across 8 levels — each a question, the answer the inquiry reached, and the evidence bar it was judged against. |
+| [`site/the-object.html`](site/the-object.html) | **The model.** The individuation-stratified topological graph: the four things the map carries separately — a unit, an individuation, a persistence barcode and a renormalisation flow — assembled into one object. |
+
+The model page states the inquiry's central negative as a single geometric
+sentence — *the stratification does not trivialise the bundle* — and is derived
+from a later revision of the synthesis than the map is. **Its provenance line is
+ahead of the map's on every figure**, which is the expected direction for a
+source revised in place, and is why each page carries its own provenance rather
+than a shared one.
 
 ## What the map says
 

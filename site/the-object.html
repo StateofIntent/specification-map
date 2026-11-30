@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Object</title>
+<!-- ============================================================
+     THE OBJECT — the representation arrived at on 30 November 2026.
+
+     PROVENANCE. Derived from ecm-morphogenesis-synthesis.md at
+     ~540,000 words / 487 falsifiable items / conclusions to
+     13fffffffffff / remedies 1-158. Sections 11.158, 11.171,
+     11.175-11.180. Check this line against the source before citing.
+
+     ONE SENTENCE. A constructible sheaf of R+ -torsors over a
+     stratified boundary-cost axis, carrying a renormalisation
+     semigroup action. The stratification is the individuation and
+     is canonical. The stalks are the units and have no canonical
+     section. The negative is: THE STRATIFICATION DOES NOT
+     TRIVIALISE THE BUNDLE.
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5F2; --paper-2:#EFEBE6; --band:#E8E3DC;
+  --ink:#241F33; --ink-2:#5A5370; --rule:#CFC7BC;
+  --haem:#4A3C86; --eosin:#B4485F; --verdigris:#1F6F62; --amber:#9A6514;
+  --font-d:"Spectral",Georgia,serif;
+  --font-b:"IBM Plex Sans",system-ui,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}}
+:root[data-theme="dark"]{
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-b); font-size:16px; line-height:1.62;
+  padding:2.6rem 16px 5rem;
+}
+main{max-width:860px;margin:0 auto}
+h1{font-family:var(--font-d);font-size:clamp(2rem,5.2vw,3rem);line-height:1.1;margin:0 0 .5rem;font-weight:600;letter-spacing:-.01em}
+h2{font-family:var(--font-d);font-size:clamp(1.3rem,3.2vw,1.72rem);font-weight:600;margin:3rem 0 .3rem;line-height:1.2}
+h3{font-family:var(--font-m);font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:2rem 0 .4rem}
+p{margin:.8rem 0}
+.thesis{font-family:var(--font-d);font-size:1.12rem;line-height:1.55;color:var(--ink-2)}
+.sub{color:var(--ink-2);font-size:.95rem;margin-top:.2rem}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-family:var(--font-m);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule)}
+strong{color:var(--haem)}
+em{font-style:italic}
+code,.m{font-family:var(--font-m);font-size:.86em}
+blockquote{
+  margin:1.3rem 0; padding:1rem 1.15rem; background:var(--paper-2);
+  border-left:3px solid var(--haem); border-radius:0 3px 3px 0;
+  font-family:var(--font-d); font-size:1.04rem; line-height:1.5;
+}
+blockquote p{margin:.45rem 0}
+blockquote p:first-child{margin-top:0} blockquote p:last-child{margin-bottom:0}
+.tw{overflow-x:auto;margin:1.1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.52rem .62rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--font-m);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.grid2{display:grid;gap:1.05rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin-top:1.1rem}
+.card{border:1px solid var(--rule);border-radius:3px;padding:.95rem 1rem;background:var(--paper-2);min-width:0}
+.card h4{font-family:var(--font-m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .4rem;font-weight:500}
+.card p{margin:0;font-size:.89rem}
+.fig{margin:1.5rem 0;border:1px solid var(--rule);border-radius:3px;background:var(--paper-2);padding:.6rem;overflow-x:auto}
+.fig svg{display:block;min-width:720px;width:100%;height:auto}
+.cap{font-size:.82rem;color:var(--ink-2);margin:.5rem .3rem 0;font-family:var(--font-b)}
+ol,ul{margin:.8rem 0;padding-left:1.3rem}
+li{margin:.4rem 0}
+.chain{counter-reset:c;list-style:none;padding:0;margin:1.1rem 0}
+.chain li{counter-increment:c;display:grid;grid-template-columns:2.1rem 1fr;gap:.7rem;padding:.5rem .5rem;border-bottom:1px solid var(--rule)}
+.chain li::before{content:"(" counter(c,lower-roman) ")";font-family:var(--font-m);font-size:.72rem;color:var(--ink-2);padding-top:.2rem}
+.ok{color:var(--verdigris);font-weight:600}
+.no{color:var(--eosin);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+a{color:var(--haem);text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-bottom-color:var(--haem)}
+.eyebrow{font-family:var(--font-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .55rem}
+.eyebrow a{border-bottom:none}
+.eyebrow a:hover{border-bottom:1px solid var(--haem)}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow"><a href="./">&larr; Specification Map</a> &nbsp;·&nbsp; Individuation-stratified topological graph</p>
+  <h1>The Object</h1>
+  <p class="thesis">A constructible sheaf of <span class="m">ℝ⁺</span>-torsors over a stratified boundary-cost axis, carrying a renormalisation semigroup action. <strong>The stratification is the individuation and is canonical. The stalks are the units and have no canonical section.</strong></p>
+  <div class="meta">
+    <span>derived from the synthesis at ~540,000 words</span>
+    <span>487 falsifiable items</span>
+    <span>§11.158 · 11.171 · 11.175–11.180</span>
+    <span>30 November 2026</span>
+  </div>
+</header>
+
+<h2>What it is</h2>
+<p>Four things were being carried separately — a unit, an individuation, a persistence barcode and a renormalisation flow. They are one object, and assembling it states the inquiry's central negative as a single geometric sentence.</p>
+
+<blockquote>
+<p><strong>THE STRATIFICATION DOES NOT TRIVIALISE THE BUNDLE.</strong></p>
+</blockquote>
+
+<div class="fig">
+<svg viewBox="0 0 880 500" role="img" aria-label="The object: a base axis of boundary cost in bits, stratified into four regions by walls at the gaps; above each stratum a vertical ray representing a torsor stalk with no marked point; a dashed curve crossing the stalks marking a chosen section; and a renormalisation flow arrow running along the base toward a fixed point where the walls vanish.">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 9 3.5, 0 7" fill="currentColor"/>
+    </marker>
+    <marker id="arv" markerWidth="8" markerHeight="7" refX="4" refY="1" orient="0">
+      <polygon points="0 7, 4 0, 8 7" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- strata bands -->
+  <g>
+    <rect x="70"  y="56" width="150" height="300" fill="var(--band)" opacity=".5"/>
+    <rect x="240" y="56" width="150" height="300" fill="var(--band)" opacity=".5"/>
+    <rect x="410" y="56" width="150" height="300" fill="var(--band)" opacity=".5"/>
+    <rect x="580" y="56" width="230" height="300" fill="var(--band)" opacity=".22"/>
+  </g>
+
+  <!-- walls -->
+  <g stroke="var(--haem)" stroke-width="1.6" stroke-dasharray="5 4">
+    <line x1="230" y1="48" x2="230" y2="364"/>
+    <line x1="400" y1="48" x2="400" y2="364"/>
+    <line x1="570" y1="48" x2="570" y2="364"/>
+  </g>
+  <g font-family="var(--font-m)" font-size="9.5" fill="var(--haem)" text-anchor="middle" letter-spacing=".06em">
+    <text x="230" y="42">WALL</text><text x="400" y="42">WALL</text><text x="570" y="42">WALL</text>
+  </g>
+
+  <!-- stalks: vertical rays with sliding ticks, no marked point -->
+  <g stroke="var(--ink)" stroke-width="1.5" fill="none" color="var(--ink)">
+    <line x1="145" y1="340" x2="145" y2="90" marker-end="url(#arv)"/>
+    <line x1="315" y1="340" x2="315" y2="90" marker-end="url(#arv)"/>
+    <line x1="485" y1="340" x2="485" y2="90" marker-end="url(#arv)"/>
+    <line x1="680" y1="340" x2="680" y2="90" marker-end="url(#arv)"/>
+  </g>
+  <g stroke="var(--ink-2)" stroke-width="1" opacity=".55">
+    <g>
+      <line x1="138" y1="300" x2="152" y2="300"/><line x1="138" y1="258" x2="152" y2="258"/>
+      <line x1="138" y1="216" x2="152" y2="216"/><line x1="138" y1="174" x2="152" y2="174"/>
+      <line x1="138" y1="132" x2="152" y2="132"/>
+    </g>
+    <g>
+      <line x1="308" y1="312" x2="322" y2="312"/><line x1="308" y1="270" x2="322" y2="270"/>
+      <line x1="308" y1="228" x2="322" y2="228"/><line x1="308" y1="186" x2="322" y2="186"/>
+      <line x1="308" y1="144" x2="322" y2="144"/>
+    </g>
+    <g>
+      <line x1="478" y1="290" x2="492" y2="290"/><line x1="478" y1="248" x2="492" y2="248"/>
+      <line x1="478" y1="206" x2="492" y2="206"/><line x1="478" y1="164" x2="492" y2="164"/>
+      <line x1="478" y1="122" x2="492" y2="122"/>
+    </g>
+    <g>
+      <line x1="673" y1="320" x2="687" y2="320"/><line x1="673" y1="278" x2="687" y2="278"/>
+      <line x1="673" y1="236" x2="687" y2="236"/><line x1="673" y1="194" x2="687" y2="194"/>
+      <line x1="673" y1="152" x2="687" y2="152"/>
+    </g>
+  </g>
+
+  <!-- the chosen section -->
+  <path d="M145 236 C 230 222, 250 206, 315 200 S 420 182, 485 190 S 610 254, 680 264"
+        fill="none" stroke="var(--eosin)" stroke-width="2" stroke-dasharray="7 5"/>
+  <g fill="var(--eosin)">
+    <circle cx="145" cy="236" r="4.2"/><circle cx="315" cy="200" r="4.2"/>
+    <circle cx="485" cy="190" r="4.2"/><circle cx="680" cy="264" r="4.2"/>
+  </g>
+  <text x="700" y="248" font-family="var(--font-m)" font-size="10" fill="var(--eosin)" letter-spacing=".05em">A SECTION</text>
+  <text x="700" y="262" font-family="var(--font-b)" font-size="10.5" fill="var(--eosin)">= a unit.</text>
+  <text x="700" y="276" font-family="var(--font-b)" font-size="10.5" fill="var(--eosin)">Chosen, never</text>
+  <text x="700" y="290" font-family="var(--font-b)" font-size="10.5" fill="var(--eosin)">canonical.</text>
+
+  <!-- stalk label -->
+  <text x="100" y="104" font-family="var(--font-m)" font-size="9.5" fill="var(--ink)" letter-spacing=".05em">STALK</text>
+  <text x="100" y="118" font-family="var(--font-b)" font-size="10.5" fill="var(--ink-2)">ℝ⁺-torsor:</text>
+  <text x="100" y="131" font-family="var(--font-b)" font-size="10.5" fill="var(--ink-2)">ticks slide,</text>
+  <text x="100" y="144" font-family="var(--font-b)" font-size="10.5" fill="var(--ink-2)">no origin.</text>
+
+  <!-- base axis -->
+  <line x1="70" y1="364" x2="840" y2="364" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar)" color="var(--ink)"/>
+  <text x="836" y="416" font-family="var(--font-m)" font-size="10" fill="var(--ink-2)" text-anchor="end" letter-spacing=".06em">β · BOUNDARY COST IN BITS</text>
+
+  <g font-family="var(--font-b)" font-size="11" fill="var(--ink-2)" text-anchor="middle">
+    <text x="145" y="384">organ / region</text><text x="145" y="397" font-family="var(--font-m)" font-size="9.5">imposed</text>
+    <text x="315" y="384">cell</text><text x="315" y="397" font-family="var(--font-m)" font-size="9.5">4.3 bits</text>
+    <text x="485" y="384">assembly</text><text x="485" y="397" font-family="var(--font-m)" font-size="9.5">21.6 bits</text>
+    <text x="680" y="384">protein · bond</text><text x="680" y="397" font-family="var(--font-m)" font-size="9.5">86.6 – 432.8 bits</text>
+  </g>
+
+  <!-- RG flow -->
+  <line x1="820" y1="458" x2="92" y2="458" stroke="var(--verdigris)" stroke-width="1.8" marker-end="url(#ar)" color="var(--verdigris)"/>
+  <text x="820" y="448" font-family="var(--font-m)" font-size="9.5" fill="var(--verdigris)" text-anchor="end" letter-spacing=".05em">RG FLOW · COARSE-GRAINING</text>
+  <circle cx="92" cy="458" r="5" fill="none" stroke="var(--verdigris)" stroke-width="1.8"/>
+  <text x="104" y="478" font-family="var(--font-b)" font-size="10.5" fill="var(--verdigris)">fixed point — walls vanish, individuation fails</text>
+
+  <!-- left edge note -->
+  <text x="70" y="70" font-family="var(--font-m)" font-size="9.5" fill="var(--ink-2)" letter-spacing=".05em">STRATA = THE INDIVIDUATION, CANONICAL</text>
+</svg>
+<p class="cap"><strong>The object.</strong> The base is boundary cost in bits. <strong>Walls</strong> are gaps; the regions between them are strata, and the stratification is the individuation — canonical, determined by the system. Above each stratum sits a <strong>stalk</strong>: an <span class="m">ℝ⁺</span>-torsor whose tick marks slide freely because it has no origin. A <strong>section</strong> picks one point in each stalk — that is a unit, and it is chosen rather than found. The <strong>flow</strong> runs along the base; at its fixed point the walls vanish and there is nothing left to count.</p>
+</div>
+
+<h2>1 · The base — one axis, three moves</h2>
+<p>All three individuation mechanisms are costs on the same axis. What distinguishes them is not the currency but <em>which move is being costed</em>, and Landauer converts the first two at <span class="m">1 bit = ln2 k<sub>B</sub>T = 0.693 k<sub>B</sub>T</span>.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Mechanism</th><th>The move being costed</th><th>What you measure</th><th>How</th></tr></thead>
+<tbody>
+<tr><td><strong>gap</strong></td><td>merge two components</td><td>dissociation energy, k<sub>B</sub>T</td><td>ITC, SPR, force spectroscopy</td></tr>
+<tr><td><strong>blanket</strong></td><td>predict across the boundary</td><td>I(inside; outside given boundary), bits</td><td>inference from data</td></tr>
+<tr><td><strong>topology</strong></td><td>change the genus, break the embedding</td><td>fusion or fission barrier, k<sub>B</sub>T</td><td>pore-opening, pulling assays</td></tr>
+</tbody></table></div>
+
+<p><strong>Topology is not a separate kind of thing.</strong> It is the gap criterion applied to the topology-changing move rather than the component-merging move. Fusion and fission barriers run <strong>20–50 k<sub>B</sub>T, i.e. 28.9–72.1 bits</strong>, with spontaneous failure between 2.1×10<sup>−9</sup> and 1.9×10<sup>−22</sup> — which turns the embedding caveat from a category into a number. A membrane is individuated <em>that</em> strongly and no more.</p>
+
+<blockquote><p><strong>A filtration is a choice of move.</strong> Stating it that way makes the choice explicit instead of leaving it buried in the construction.</p></blockquote>
+
+<h2>2 · The stratification — the individuation</h2>
+<p>An individuation is objective <strong>if and only if a spectral gap enforces it</strong>. That is the first criterion in the inquiry checkable level by level with an instrument rather than argued. Ordered along the base it gives a <strong>step, not a gradient</strong>.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Level</th><th>Scale</th><th>Enforced by</th><th>Individuation</th><th>As a ruler</th></tr></thead>
+<tbody>
+<tr><td>covalent bond</td><td>~0.15 nm</td><td>bond energy ≫ k<sub>B</sub>T</td><td><span class="ok">objective</span></td><td><strong>0.03% — 11.70 bits</strong></td></tr>
+<tr><td>protein</td><td>~5 nm</td><td>folding, chain termination</td><td><span class="ok">objective</span></td><td>~1–3%</td></tr>
+<tr><td>assembly</td><td>10–100 nm</td><td>interfaces, few–tens k<sub>B</sub>T</td><td><span class="warn">partial</span></td><td>1.9%</td></tr>
+<tr><td>organelle</td><td>~1 µm</td><td>membrane, but fission and fusion</td><td><span class="warn">partial</span></td><td>~10%</td></tr>
+<tr><td><strong>cell</strong></td><td>~10 µm</td><td>membrane — <em>but syncytia, plasmodesmata, gap junctions</em></td><td><span class="warn">mostly</span></td><td><strong>~15%</strong></td></tr>
+<tr><td>somite, segment</td><td>~100 µm</td><td>sharp only <em>after</em> it forms</td><td><span class="no">post hoc</span></td><td>—</td></tr>
+<tr><td>organ</td><td>1 mm–10 cm</td><td><strong>none</strong></td><td><span class="no">imposed</span></td><td>—</td></tr>
+<tr><td>region, compartment</td><td>any</td><td><strong>none</strong></td><td><span class="no">observer-supplied</span></td><td>—</td></tr>
+</tbody></table></div>
+
+<p><strong>The last wall is at the cell, and that is where the exogenous-length void begins.</strong> Below about a nanometre chemistry supplies objective individuation; above the cell nothing does. So the void between 10<sup>−10</sup> and 10<sup>22</sup> m is <strong>a void of gaps</strong>, and the molecular unit is the available one for a reason that is now structural rather than empirical: <em>it is the largest thing nature has pre-carved.</em></p>
+
+<h2>3 · The stalks — the units</h2>
+<p>Lengths form a <strong>principal homogeneous space for ℝ⁺</strong>. The scaling group acts freely and transitively, so there are no fixed points and no canonical element. A unit is a choice of basepoint in an orbit that has none — which is why the stalks in the figure carry sliding ticks and no origin.</p>
+
+<p>Three results that had been empirical patterns become immediate consequences:</p>
+<ul>
+<li><strong>Clause 4 is derived, not posited.</strong> A trivialisation cannot be built from inside the torsor; it must be handed in.</li>
+<li><strong>The circularity is structural.</strong> "Which length is 1?" asks a torsor to name its own basepoint.</li>
+<li><strong>Shape is free and scale is not</strong>, because shape lives in the canonical <em>quotient</em> and scale in the chosen <em>section</em>.</li>
+</ul>
+
+<h3>What hands the unit in, concretely</h3>
+<p>A relational space is a graph; every invariant of a bare graph is a count; a length needs edge weights; any weight derived from the graph alone is dimensionless. So:</p>
+<ol class="chain">
+<li>space built from relations among matter <strong>is a graph</strong></li>
+<li>every invariant of the bare graph is a <strong>count</strong></li>
+<li>a <strong>length</strong> requires an edge-weight function</li>
+<li>any weight derived from the graph alone is <strong>dimensionless</strong></li>
+<li>so a length requires a <strong>distinguished edge declared to be 1</strong></li>
+<li>and that declaration is <strong>exogenous by construction</strong></li>
+</ol>
+<p><strong>A relational space either has no lengths or has an exogenous unit.</strong> There is no third option — and if the weights come from outside, the space was never relational.</p>
+
+<h2>4 · The labels — and why this is not a bifiltration</h2>
+<p>A potential well has a <strong>depth</strong> and a <strong>position</strong>, and in the Morse form <span class="m">V(r) = D<sub>e</sub>(1 − e<sup>−a(r−r<sub>e</sub>)</sup>)²</span> they are independent parameters.</p>
+
+<blockquote>
+<p><strong>Depth over k<sub>B</sub>T is dimensionless → the individuation.</strong> How robustly is this one thing.</p>
+<p><strong>Position is dimensionful → the unit.</strong> How long is it.</p>
+<p><strong>Nothing about the depth constrains the position.</strong> Every mechanism in this object reads the depth; none touches the position.</p>
+</blockquote>
+
+<p>Which closes the Sackur–Tetrode analogy exactly: that equation was missing <span class="m">h³</span> for the position and <span class="m">N!</span> for the individuation, and quantum mechanics supplied both at once. <strong>Classical physics lacked precisely the two things biology lacks, in the same equation. Biology has no supplier for either.</strong></p>
+
+<div class="grid2">
+  <div class="card"><h4>Position is a label, not a filtration</h4><p>A bifiltration needs <em>both</em> parameters to be directions of inclusion. Depth is. <strong>Position is not — r<sub>e</sub> is the length of the thing, not a scale at which you observe.</strong> So the object is a one-parameter module <em>plus a map from each bar to its length</em>, and <strong>barcode-plus-labels is a complete invariant</strong>. No obstruction applies.</p></div>
+  <div class="card"><h4>Scale is a flow, not a filtration</h4><p>Treated as a passive nested index, coarse-graining scale would give a genuine bifiltration with no complete invariant. <strong>Treated as the renormalisation group treats it, it carries a semigroup action with a β-function</strong>, and the invariants become the fixed points — a discrete set — and the scaling-dimension spectrum at each. <strong>The obstruction was an artefact of treating a flow as an index.</strong></p></div>
+</div>
+
+<p class="sub">Two escapes from the same obstruction, for two different reasons. Neither extra direction is a second filtration axis.</p>
+
+<h2>5 · The flow — and why criticality has no individuation</h2>
+<p>The renormalisation semigroup acts on the whole object. Under it, <em>a degree of freedom that is not integrated out</em> becomes exactly <strong>a bar that survives the flow</strong> — so individuation stops being a property evaluated at one scale and becomes RG-invariance.</p>
+
+<p>At a fixed point the stratification is self-similar, so there are no walls. Running the block-structure score on critical 2D bond percolation against a hierarchy:</p>
+
+<div class="tw"><table>
+<thead><tr><th>System</th><th>Block score</th><th>Reads as</th></tr></thead>
+<tbody>
+<tr><td>hierarchy, walls exist</td><td><strong>−0.462</strong></td><td>stratified</td></tr>
+<tr><td><strong>critical 2D bond percolation</strong></td><td><strong>−0.087</strong></td><td><span class="no">continuum</span></td></tr>
+<tr><td colspan="3" style="color:var(--ink-2)"><em>reference bands: continuum −0.116 to −0.172 · hierarchy −0.431 to −0.295</em></td></tr>
+</tbody></table></div>
+
+<blockquote><p><strong>Criticality does not merely lack a characteristic length. At a critical point there is no fact about what counts as one thing — individuation itself fails.</strong></p></blockquote>
+
+<p>So a finite-size cutoff in a criticality claim is not a methodological detail. It is <strong>the thing that restores the possibility of counting at all</strong>, and whatever breaks the criticality is the size-relevant finding, not the power law.</p>
+
+<h3>And the torsor argument gets stronger under the flow</h3>
+<p>Under rescaling <span class="m">ℓ → bℓ</span> the stalk transforms by multiplication, so a canonical section would have to be RG-invariant — a fixed point of ℝ⁺ acting on itself by multiplication, <strong>of which there is none</strong>, since 0 and ∞ are not in it.</p>
+
+<blockquote><p><strong>An RG-invariant section cannot exist.</strong> The static argument says there is no canonical basepoint. The dynamical one says there is none <em>even locally in scale</em>, because the flow moves it.</p></blockquote>
+
+<p>The single escape is where the flow stops generating scale — <strong>dimensional transmutation, exp(1/bg²) × µ</strong> — and that still requires µ. <strong>So the dynamics permits exactly one unit-generating mechanism, and it terminates in an input.</strong></p>
+
+<h2>6 · How to compute it</h2>
+<p>Build the energy-weighted contact network and filter by boundary cost. Then two statistics, and <strong>the first one on its own will mislead you.</strong></p>
+
+<div class="tw"><table>
+<thead><tr><th>Scenario</th><th>Max-jump / sd <span style="font-weight:400;text-transform:none">(weights only)</span></th><th>Block score <span style="font-weight:400;text-transform:none">(graph)</span></th><th>Truth</th></tr></thead>
+<tbody>
+<tr><td>clean hierarchy</td><td>1.87</td><td><strong>−0.431</strong></td><td>hierarchy</td></tr>
+<tr><td>hierarchy + 3% between-tier noise</td><td><span class="no">0.80</span></td><td><strong>−0.413</strong></td><td>hierarchy</td></tr>
+<tr><td>hierarchy + 20%</td><td><span class="no">0.82</span></td><td><strong>−0.295</strong></td><td>hierarchy</td></tr>
+<tr><td>true continuum</td><td>0.09</td><td><strong>−0.116</strong></td><td>continuum</td></tr>
+<tr><td>continuum + 8% wide noise</td><td><span class="no">2.23</span></td><td><strong>−0.172</strong></td><td>continuum</td></tr>
+</tbody></table></div>
+
+<p><strong>The weight statistic fails in both directions</strong>: three per cent of spurious edges in the empty band between tiers makes a hierarchy read as marginal, and eight per cent of wide noise makes a continuum read as strongly stepped. Three repairs were tried and all three failed — degree-filtered linkage and <span class="m">k</span>-bridge linkage are both no-ops, and variance explained at <span class="m">k</span>=4 overlaps because four-way k-means explains ninety per cent of any one-dimensional spread.</p>
+
+<blockquote><p><strong>The information is not in the weights.</strong> Adding mass between tiers destroys a gap; adding spread to a unimodal distribution creates one. Both give the same spectrum.</p></blockquote>
+
+<p>The repair uses the graph. <strong>A genuine tier boundary is a gap that many parallel edges respect simultaneously; a spurious bridge is one edge violating a structure the rest of the network still respects.</strong> Score, at each candidate threshold, how far above-threshold edges avoid the sub-threshold components, against a degree-preserving-rewiring null. <strong>Report both statistics — their disagreement is the contamination diagnostic.</strong></p>
+
+<h2>7 · The two tests, one per half</h2>
+<div class="grid2">
+  <div class="card"><h4>Does the stratification have walls?</h4><p><strong>The block-structure score</strong>, with degree-preserving rewiring as the null. Substrates: a protein-interaction network weighted by measured affinities, a cell-contact network weighted by junction strength, a cytoskeletal network weighted by crosslink energies. <strong>A score near −0.12 on real data would make the individuation spectrum a continuum</strong> and soften the void's lower boundary, removing the argument that the molecular unit is forced.</p></div>
+  <div class="card"><h4>Does the bundle admit a section?</h4><p><strong>D<sub>e</sub> against r<sub>e</sub>, within a stratum</strong> — pooling bonds with interfaces manufactures a correlation out of the stratification itself. Pre-register the sample size: <strong>detecting ρ = 0.2 at α = 0.05 needs about 300 pairs</strong> — power 0.94 at n = 300, 0.53 at n = 100, and <strong>0.21 at n = 30, so a null result on thirty pairs means nothing.</strong></p></div>
+</div>
+
+<h2>8 · What would break it</h2>
+<ul>
+<li><strong>A dimensionful quantity built from a bare combinatorial graph.</strong> Step (iv) of the chain is the only one that could fail, and such an object would be a unit <em>generated</em> rather than declared — the most important find available.</li>
+<li><strong>A substantial within-stratum correlation between depth and position.</strong> Formal independence is not statistical independence. If deeper wells sat at systematically shorter distances, the gap would inform the unit empirically, and objective individuation would rescue it after all.</li>
+<li><strong>A block score near the continuum value on real biological networks</strong>, which would mean the step at the cell is an artefact of synthetic data.</li>
+<li><strong>A supra-cellular bar that survives the flow</strong> — a gap-enforced individual above the cell, which would reopen the question that topology was brought in to close.</li>
+<li><strong>Two moves with comparable barriers giving incompatible stratifications</strong>, which would make the step move-dependent and force it to be reported as such everywhere.</li>
+</ul>
+
+<h2>9 · Honest limits</h2>
+<p>Three, stated rather than buried.</p>
+<p><strong>The criticality result is a consistency check, not a measurement.</strong> Uniform bond weights on a 16×16 lattice demonstrate the structure and prove nothing about the renormalisation group, and the block score was designed for hierarchies rather than critical systems.</p>
+<p><strong>A filtration is a choice of move, and nothing yet privileges one.</strong> The natural candidate is the move with the smallest barrier, since that is the one that fails first — but it is untested, and if two moves have comparable barriers the stratification is move-dependent.</p>
+<p><strong>The scale survey is qualitative where it should be quantitative.</strong> The step at the cell is asserted from literature ranges; the per-level merge-or-split energies in k<sub>B</sub>T have not been tabulated, and the prediction that the hierarchy's precision requirement implies <strong>5.46–6.31 k<sub>B</sub>T per level</strong> — squarely a protein–protein interface — is a calorimetric measurement nobody has made.</p>
+
+<footer>
+<p>This page is the <em>model</em>. The <a href="./">Specification Map</a> is the reasoning it was assembled from &mdash; 116 nodes across 8 levels, each one a question, an answer and the evidence bar it was judged against. The four things this object unifies &mdash; a unit, an individuation, a persistence barcode and a renormalisation flow &mdash; are each carried separately there.</p>
+<p><strong>Provenance.</strong> Derived from <span class="m">ecm-morphogenesis-synthesis.md</span> at ~540,000 words and 487 falsifiable items, conclusions to 13fffffffffff, remedies 1–158; sections §11.158, §11.171, §11.175–§11.180. <strong>Check this line against the source before citing</strong> — a derived artefact drifts silently, and the symptom is agreement with an older state rather than an error.</p>
+</footer>
+
+</main>
+</body>
+</html>
