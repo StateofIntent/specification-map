@@ -347,11 +347,28 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
 
 <p>The repair uses the graph. <strong>A genuine tier boundary is a gap that many parallel edges respect simultaneously; a spurious bridge is one edge violating a structure the rest of the network still respects.</strong> Score, at each candidate threshold, how far above-threshold edges avoid the sub-threshold components, against a degree-preserving-rewiring null. <strong>Report both statistics — their disagreement is the contamination diagnostic.</strong></p>
 
-<h2>7 · The two tests, one per half</h2>
+<h2>7 · The tests — two on the halves, one on the count</h2>
 <div class="grid2">
   <div class="card"><h4>Does the stratification have walls?</h4><p><strong>The block-structure score</strong>, with degree-preserving rewiring as the null. Substrates: a protein-interaction network weighted by measured affinities, a cell-contact network weighted by junction strength, a cytoskeletal network weighted by crosslink energies. <strong>A score near −0.12 on real data would make the individuation spectrum a continuum</strong> and soften the void's lower boundary, removing the argument that the molecular unit is forced.</p></div>
   <div class="card"><h4>Does the bundle admit a section?</h4><p><strong>D<sub>e</sub> against r<sub>e</sub>, within a stratum</strong> — pooling bonds with interfaces manufactures a correlation out of the stratification itself. Pre-register the sample size: <strong>detecting ρ = 0.2 at α = 0.05 needs about 300 pairs</strong> — power 0.94 at n = 300, 0.53 at n = 100, and <strong>0.21 at n = 30, so a null result on thirty pairs means nothing.</strong></p></div>
 </div>
+
+
+<h3>And a third, which costs almost nothing</h3>
+<p><strong>Threshold robustness.</strong> Sweep the cut and ask whether the count moves. This is the signature the object predicts and it needs no null model and no energies — only the same network, cut in several places. An agent-based spatial model with stratified adhesion against a flat control, each terminated on a module count, gives the sharpest contrast anything here has produced:</p>
+
+<div class="tw"><table>
+<thead><tr><th>Adhesion spectrum</th><th>Module count at three cuts</th><th>Spread</th></tr></thead>
+<tbody>
+<tr><td><strong>stratified</strong></td><td>1018 · 1018 · 1018</td><td><span class="ok">0.0%</span></td></tr>
+<tr><td>flat</td><td>434 · 123 · 86</td><td><span class="no">162.5%</span></td></tr>
+</tbody></table></div>
+
+<blockquote><p><strong>Individuation structure buys a WELL-DEFINED count, not a PRECISE one.</strong></p></blockquote>
+
+<p>Which is this object's own scope confirmed rather than extended, and it is the depth-and-position split one level up: <strong>depth gives you well-defined ones, never magnitudes.</strong> If a real tissue's module count is threshold-robust the stratification is real in that tissue; if it slides with the cut, it is not.</p>
+
+<p class="sub">Reimplementation note, because the diagnostic has a precondition of its own. Computed with plain single-linkage components it does <em>not</em> discriminate — a clean synthetic hierarchy plateaus over only 0.18 of the sweep against a continuum's 0.08, and a 3% contaminated hierarchy overlaps the continuum outright. It separates only once components are taken robustly, dropping bridges and requiring each edge to carry two shared neighbours — the same repair the block score needs. <strong>Both statistics need that repair or neither works.</strong></p>
 
 <h2>8 · What would break it</h2>
 <ul>
@@ -362,14 +379,22 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
 <li><strong>Two moves with comparable barriers giving incompatible stratifications</strong>, which would make the step move-dependent and force it to be reported as such everywhere.</li>
 </ul>
 
+<h3>One prediction has already been tested, and it failed</h3>
+<p>The natural expectation — that a crisper stratification should buy better size precision, which is what would have justified wiring an agent-based model into this object as a component — is <strong>false, and in the wrong direction</strong>. Stratified adhesion returned <span class="m">CV(N) = 58.06%</span> against a flat control's <span class="m">44.13%</span>: <strong>a loss of 0.40 bits.</strong></p>
+<blockquote><p>With a clean stratification the module count is exactly the number of founding events, so <strong>the size inherits the full variance of the founding process undiluted</strong>. A flat spectrum makes the threshold do extra work, and that partly averages. <strong>A crisp individuation passes its own noise straight through.</strong></p></blockquote>
+<p>So the coupling that survives is <em>one diagnostic, not a merge</em>. The two frameworks have different axes — boundary cost in bits and a renormalisation flow here, time and cell count and development there — and an agent-based model carries no interaction energies, so computing this object on its output would require inventing edge weights and the stratification would then be <strong>an artefact of the weighting scheme rather than a result</strong>.</p>
+
 <h2>9 · Honest limits</h2>
-<p>Three, stated rather than buried.</p>
+<p>Five, stated rather than buried.</p>
 <p><strong>The criticality result is a consistency check, not a measurement.</strong> Uniform bond weights on a 16×16 lattice demonstrate the structure and prove nothing about the renormalisation group, and the block score was designed for hierarchies rather than critical systems.</p>
 <p><strong>A filtration is a choice of move, and nothing yet privileges one.</strong> The natural candidate is the move with the smallest barrier, since that is the one that fails first — but it is untested, and if two moves have comparable barriers the stratification is move-dependent.</p>
+<p><strong>Both network statistics have an unstated precondition, and it is a density floor.</strong> The block-structure score is reported above with reference bands and no statement of the redundancy it requires. Its premise is that a genuine boundary is respected by <em>many parallel edges</em> — so below some density the premise is simply unavailable. Reimplemented and swept, the floor lands near <strong>average degree 12 to 15</strong>: at average degree 5 <em>no</em> setting of the one free parameter discriminates, and the specific failure is that <strong>a contaminated hierarchy becomes indistinguishable from a continuum</strong> while a clean one is still detected. Since clean data never needed the repair, that is the case that matters. Any application to a sparse network should expect a false continuum.</p>
+<p><strong>The section test can falsify but never confirm.</strong> The claim is that the labelling map is not determined by the filtration. A correlation test can detect a correlation and break the object; no finite sample establishes independence. The power calculation above addresses sample size, but the asymmetry is structural — <strong>this test can be survived, not passed.</strong></p>
 <p><strong>The scale survey is qualitative where it should be quantitative.</strong> The step at the cell is asserted from literature ranges; the per-level merge-or-split energies in k<sub>B</sub>T have not been tabulated, and the prediction that the hierarchy's precision requirement implies <strong>5.46–6.31 k<sub>B</sub>T per level</strong> — squarely a protein–protein interface — is a calorimetric measurement nobody has made.</p>
 
 <footer>
 <p>This page is the <em>model</em>. The <a href="./">Specification Map</a> is the reasoning it was assembled from &mdash; 116 nodes across 8 levels, each one a question, an answer and the evidence bar it was judged against. The four things this object unifies &mdash; a unit, an individuation, a persistence barcode and a renormalisation flow &mdash; are each carried separately there.</p>
+<p><strong>Later addition, with its own provenance.</strong> §7's third test, §8's refuted prediction and two of §9's limits were added after the header's provenance line was written and do not come from the sections it names. The threshold-robustness contrast and the CV(N) figures come from an agent-based adhesion model run separately; the density floor, the plain-versus-robust linkage comparison and the falsify-but-never-confirm note come from a reimplementation of the two protocols on an unrelated graph, which is why each is labelled as a reimplementation rather than as a measurement of this object.</p>
 <p><strong>Provenance.</strong> Derived from <span class="m">ecm-morphogenesis-synthesis.md</span> at ~540,000 words and 487 falsifiable items, conclusions to 13fffffffffff, remedies 1–158; sections §11.158, §11.171, §11.175–§11.180. <strong>Check this line against the source before citing</strong> — a derived artefact drifts silently, and the symptom is agreement with an older state rather than an error.</p>
 </footer>
 
