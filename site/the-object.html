@@ -90,14 +90,30 @@ a:hover{border-bottom-color:var(--haem)}
 .eyebrow{font-family:var(--font-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .55rem}
 .eyebrow a{border-bottom:none}
 .eyebrow a:hover{border-bottom:1px solid var(--haem)}
+/* SITE NAV. Two pages, so each one needs a persistent way to reach the other —
+   an inline pointer in the prose is not a navigation affordance, and until this
+   existed a reader who scrolled past the header had no way back. Pills rather
+   than a bar: at 1180px a full-width bar reads as chrome the rest of the page
+   does not have, and these sit on the same baseline as the eyebrow. The current
+   page is rendered as a non-link with aria-current, so the control says where
+   you are as well as where you can go. */
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:1.1rem 0 .2rem;margin:0}
+.nav a,.nav span{font-family:var(--font-m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.4rem .7rem;border:1px solid var(--rule);border-radius:999px;text-decoration:none;line-height:1}
+.nav a{color:var(--ink-2);background:transparent}
+.nav a:hover{color:var(--haem);border-color:var(--haem)}
+.nav [aria-current="page"]{color:var(--paper);background:var(--haem);border-color:var(--haem)}
+.nav .sep{border:none;padding:0 .15rem;color:var(--ink-2);letter-spacing:0}
 footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-2)}
 </style>
 </head>
 <body>
 <main>
 
+<nav class="nav" aria-label="Pages"><a href="./">Specification Map</a><span aria-current="page">The Object</span></nav>
+
 <header>
-  <p class="eyebrow"><a href="./">&larr; Specification Map</a> &nbsp;·&nbsp; Individuation-stratified topological graph</p>
+  <p class="eyebrow">Individuation-stratified topological graph</p>
   <h1>The Object</h1>
   <p class="thesis">A constructible sheaf of <span class="m">ℝ⁺</span>-torsors over a stratified boundary-cost axis, carrying a renormalisation semigroup action. <strong>The stratification is the individuation and is canonical. The stalks are the units and have no canonical section.</strong></p>
   <div class="meta">
