@@ -15,7 +15,7 @@ either page falls back to system faces and still works.
 | [`site/the-object.html`](site/the-object.html) | **The model.** The individuation-stratified topological graph: the four things the map carries separately — a unit, an individuation, a persistence barcode and a renormalisation flow — assembled into one object. |
 
 The model page states the inquiry's central negative as a single geometric
-sentence — *the stratification does not trivialise the bundle* — and is derived
+sentence — *the stratification provides no canonical trivialisation of the bundle* — and is derived
 from a later revision of the synthesis than the map is. **Its provenance line is
 ahead of the map's on every figure**, which is the expected direction for a
 source revised in place, and is why each page carries its own provenance rather
