@@ -16,16 +16,37 @@ either page falls back to system faces and still works.
 
 The model page states the inquiry's central negative as a single geometric
 sentence — *the stratification provides no canonical trivialisation of the bundle* — and is derived
-from a later revision of the synthesis than the map is. **Its provenance line is
-ahead of the map's on every figure**, which is the expected direction for a
-source revised in place, and is why each page carries its own provenance rather
-than a shared one.
+from a later revision of the synthesis than the map is, which is why each page
+carries its own provenance rather than a shared one.
+
+**That asymmetry ended on 4 December 2026 and the claim it replaced is withdrawn.**
+This paragraph used to read *"its provenance line is ahead of the map's on every
+figure"*. Both pages now carry a section derived from **Volume II** — the source
+closed as Volume I at 619,825 words on 2 December 2026 and Volume II opened the
+same day — so neither leads the other. **Each section on each page now names the
+state it was derived from**, which is the right granularity: a page-level
+provenance line was always going to go stale section by section.
+
+⛔ **And one window cannot be checked at all.** Volume I's available copy stops at
+§11.203 and Volume II opens at §11.209, so **§11.204–§11.208 can be read in
+neither.** Both pages say so. Any figure sourced to those five sections is
+second-hand, here and on the pages.
 
 ## What the map says
 
 The search swept every level of the organism looking for a stored dimension. It
 found **executors at every level and a surveyor at none**: no mechanism
 represents a tissue's dimension or compares the achieved value against it.
+
+**Refined 4 December 2026, and the refinement is a correction rather than a
+softening.** *Nothing compares unit × count against a target* was too strong.
+**Checks do exist** — against function (a transplanted liver grows or shrinks to
+the body's metabolic load; muscle and bone track force) and against ratios.
+**What has never been found is a check against absolute size**, and that is the
+only absence the argument needs. The map's new closing section, *What the
+organism actually does instead*, carries the mechanism: a division-counter
+stopping rule, which produces catch-up growth with no size comparison anywhere
+in it.
 
 **The absence is now explained, and neither explanation is about biology.**
 
