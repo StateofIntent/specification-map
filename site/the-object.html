@@ -133,7 +133,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
   <div class="meta">
     <span>§1–9 derived at ~540,000 words · 487 items</span>
     <span>§10 at 597,731 words · 532 items</span>
-    <span>§11 from Volume II · §11.209–§11.230 · items 568–612</span>
+    <span>§11 from Volume II · §11.209–§11.250 · items 568–632</span>
     <span>30 November 2026, extended 4 December 2026</span>
   </div>
   <p class="sub">The source closed as <strong>Volume I</strong> at 619,825 words on 2 December 2026 and <strong>Volume II</strong> opened the same day. Each section below says which state it was derived from, because this page appends corrections rather than rewriting: <strong>where sections disagree, the later one is later, and the source's own rule is that the body beats the pointer.</strong></p>
@@ -630,6 +630,95 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-
 <p class="sub">Two smaller corrections the source does not state. <strong>Head and abdomen reading exactly 0% is an input</strong>, not a result &mdash; they sit in single-member regions, so no hindwing removal can reach them; the region map encodes the observation it is credited with reproducing. And the prediction that limbs and body reach full size given time is <strong>forced by rules 1 and 3 for any finite &kappa;</strong>, since the rate vanishes only as the counter empties. Still falsifiable by experiment; not something the model could have said otherwise.</p>
 <blockquote><p><strong>So the one prediction in §11.230 that its parameters did not choose is the butterfly deadline:</strong> a ~3&times; longer larval period should cut the hindwing-removal trade-off from +44% to +17%, and a much longer one should abolish it. <strong>A fixed-share model predicts no deadline dependence at all</strong>, so the experiment discriminates. Open as item 610.</p></blockquote>
 <p class="sub">The model is vendored byte-identically and audited in <span class="m">epistemic-happ</span> at <span class="m">scripts/biology/</span>, with all nine figures and all five probes pinned in continuous integration, so an upstream revision that moves any of them is visible rather than silent. The rules do not say what sets each part's division limit &mdash; the model's acknowledged hole, item 611.</p>
+
+
+<h2>12 &middot; The research applied outside biology &mdash; and what it handed back to clause 4</h2>
+<p>From 5 December 2026 the source turned to one application: whether the methods of this
+inquiry help a Holochain protocol for claims and critiques resist <em>sybil</em> attacks, meaning
+one operator posing as many identities. &sect;11.231&ndash;&sect;11.250 record it. <strong>It is filed in
+Volume II because that volume is the destination for everything from its opening onward, and
+&sect;11.231 says so explicitly &mdash; <em>not because it is biology</em>.</strong> It is given its own section
+here for the same reason.</p>
+
+<p class="sub"><strong>Provenance, which is weaker here than elsewhere on this page and is stated
+rather than smoothed.</strong> &sect;11.232&ndash;&sect;11.233 are <strong>reconstructed from the session's own
+summary</strong>, written when the conversation was compacted; the transcript before the compaction
+is not on disk, so those two sections carry the summary's figures and <strong>cannot be re-checked
+against the original exchanges</strong>. &sect;11.234&ndash;&sect;11.250 are recorded from the live session and
+carry their own checks. Three adjacent assessments made between &sect;11.230 and this work &mdash; on
+anaesthesia and consciousness, a set of quotations from von Neumann, and a preprint on a language
+of cell states &mdash; <strong>are not recoverable</strong>, and are listed in the source so the gap is
+visible rather than silent.</p>
+
+<h3>Clause 4 and sybil resistance are one condition</h3>
+<p>This is the result, and it is the strongest thing either volume has produced by pointing the
+clause list at something that is not an organism. &sect;11.246:</p>
+<blockquote><p><strong>A measure is valid only where the thing measured cannot move its own
+reference.</strong></p></blockquote>
+<p>&sect;11.247 gives it a form. Writing <span class="m">W</span> for what the reference is meant to
+track, a reference is valid exactly when the directed information from the measured thing back to
+its reference is negligible:</p>
+<blockquote><p><span class="m">R is a valid reference for X &nbsp;&hArr;&nbsp; I(X &rarr; R | W) &le; &epsilon;</span></p></blockquote>
+<p>Four domains instantiate the same condition, and each has its own back channel:</p>
+<div class="tw"><table>
+<thead><tr><th>Domain</th><th>X</th><th>R</th><th>Back channel</th></tr></thead>
+<tbody>
+<tr><td>this inquiry</td><td>the organism</td><td>the standard its size is judged against</td><td><strong>clause 4 failure</strong></td></tr>
+<tr><td>evolution</td><td>the genotype</td><td>the selective environment</td><td>niche construction, frequency dependence</td></tr>
+<tr><td>the protocol</td><td>a candidate or a swarm</td><td>recognition from a reader's chosen contacts</td><td>self-attestation, recruited attestation</td></tr>
+<tr><td>testimony (Goldman 2001)</td><td>a witness</td><td>the evidence</td><td>copying &mdash; the non-discriminating reflector</td></tr>
+</tbody></table></div>
+
+<h3>Why the organism finds no valid reference and a reader can build one</h3>
+<p>This page has said since section 10 that the &not;&exist; is carried by clause 4 alone, and that
+clause 4 is <em>unconfirmable in principle</em> because it is universally quantified over accessible
+variation. <strong>Volume II does not make it confirmable. It gives the failure a mechanism and
+produces a system where the same condition holds</strong>, which is a different kind of progress.</p>
+<p>The mechanism: <strong>niche construction <em>is</em> the organism moving its own reference</strong>.
+The environment that selects is partly built by the selected, so an environmental reference is
+inside a two-way loop &mdash; which is why environmental candidates fail at long reach rather than
+merely failing to be found. Selection is the one mostly one-way channel, and niche construction is
+what makes it leak.</p>
+<p>The contrast: the protocol has <strong>three properties this inquiry has never found together in
+biology</strong> &mdash; a conserved quantity, a reference chosen from <em>outside</em> the loop, and a single
+boundary. The organism has none of the three. <span class="sub">Stated as an asymmetry rather than
+a solution: no organism is thereby given a reference, and the &not;&exist; does not move.</span></p>
+<blockquote><p>And a corollary from &sect;11.219's theorem: <strong>a back channel injects a shared
+component, and a readout built from contrasts is exactly blind to what every reading shares. So a
+back channel cannot be detected from inside the system it corrupts &mdash; only blocked from the
+reference's side.</strong></p></blockquote>
+
+<h3>What evolution does instead of detection</h3>
+<p>&sect;11.248 reads evolution as never relying on detection alone, and four of its five defences are
+statements about biology rather than about the application:</p>
+<div class="tw"><table>
+<thead><tr><th>Defence</th><th>In biology</th></tr></thead>
+<tbody>
+<tr><td><strong>unit of selection = unit of counting</strong></td><td>a clone at <span class="m">r = 1</span> is selected as one organism; single-cell-bottleneck lineages keep internal conflict low while aggregative ones (<em>Dictyostelium</em>) suffer cheaters</td></tr>
+<tr><td><strong>greenbeards, and falsebeards</strong></td><td>greenbeards persist only where the signal <em>is</em> the cooperative act &mdash; yeast FLO1, <em>Dictyostelium</em> csA</td></tr>
+<tr><td><strong>index over handicap</strong></td><td>Maynard Smith and Harper, Zahavi, Grafen: an index is unfakeable at any price rather than merely expensive</td></tr>
+<tr><td><strong>Red Queen host diversity</strong></td><td>a monoculture hands one best strategy to every attacker at once; diversity is itself the defence</td></tr>
+</tbody></table></div>
+<p><strong>And one asymmetry the source names as the sharpest: niche construction in biology always
+has a marginal cost &mdash; energy and time out of a fixed budget. A digital identity costs nothing.</strong>
+That is the whole of why the problem is harder outside biology than inside it, and it is also why
+restoring a cost is one of only two known routes.</p>
+
+<h3>What it changes here, which is the naming and not the verdict</h3>
+<p>&sect;11.250 is explicit: <strong>the verdict is unchanged and not one character of the expression
+moves.</strong> A cross-domain transfer that moved the central negative would have been evidence the
+negative was never load-bearing.</p>
+<p>What does change is <strong>how two clauses are referred to</strong>. Their numbers differ between
+the expression's word order and the handoff table, and this corpus has mis-numbered a clause more
+than once. Per the source's remedy 193 they are now named by their text rather than by position:</p>
+<div class="tw"><table>
+<thead><tr><th>Name</th><th>What it requires</th></tr></thead>
+<tbody>
+<tr><td><strong>the aim clause</strong></td><td>the reference is aimed at the organism's <em>own</em> extent</td></tr>
+<tr><td><strong>the scope clause</strong></td><td>it holds for <em>any</em> motile animal, not a favourable subset</td></tr>
+</tbody></table></div>
+<p class="sub">A reader checking a clause number against another document should expect the numbers
+to disagree and the names not to.</p>
 
 <h3>What section 10 needs amended</h3>
 <p>Two of its statements have moved, and one of its figures is now the subject of a measurement rather than an assumption.</p>
