@@ -782,6 +782,43 @@ has measured it. Renting moves from <em>possibly irreducible</em> to <em>bounded
 no further. <strong>None of this family is built, and none is measured</strong> &mdash; the same standing caveat
 section 12 carries, restated so this section does not quietly read as progress it is not.</p>
 
+<h2 id="dispute">14 &middot; A dispute layer the design needs, and why the one invariant both forbids it and contains it</h2>
+<p>Ian Grigg's <em>Identity Cycle</em> (2021, read at source) reaches this protocol's shape from field
+practice rather than theory: a useful identity <em>"is an outcome of community"</em>, reputation scores
+are <em>"numerology"</em>, and the working example is the Kenyan <strong>chama</strong> &mdash; a savings
+group of 10&ndash;20 with mutual liability, where <em>"a theft from one is a theft from them all"</em>.
+<strong>It never mentions sybils</strong>, so the mapping below is ours, not his.</p>
+
+<h3>What it exposes: two safeguards that assume a judge this protocol refuses to appoint</h3>
+<p>The sybil work (section 13) proposed letting people report recruitment, with safeguards: a false report
+costs the reporter, and the accused can answer. <strong>Both assume someone rules a report false and weighs
+the answer</strong> &mdash; an adjudication the protocol states plainly it will not perform:
+<em>"this protocol does not adjudicate&hellip; dispute it as you would any claim"</em>. Grigg's answer is
+arbitrators the members choose, under a written constitution, run per community, with groups free to split.</p>
+
+<h3>The resolution, and it is the same invariant doing two opposite jobs</h3>
+<div class="tw"><table>
+<thead><tr><th>Move</th><th>What it says</th></tr></thead>
+<tbody>
+<tr><td><strong>permitted, not in tension</strong></td><td>no-adjudication is <em>no imposition</em>: the protocol can neither impose a verdict nor forbid agents agreeing to one among themselves, because the ban would itself be an imposition. A group promising to abide by a chosen arbitrator is the same voluntary promise as joining.</td></tr>
+<tr><td><strong>but a dictator is admitted</strong></td><td>no imposition is satisfied by a dictator too &mdash; obedience can be promised voluntarily &mdash; so the invariant will not <em>prevent</em> a chosen arbitrator concentrating into authority.</td></tr>
+<tr><td><strong>contained by reach</strong></td><td>a voluntary verdict, like a weight, is local to whoever opted in: never canonical, weighing only for readers who chose that enclave, escaped by splitting away.</td></tr>
+</tbody></table></div>
+<p class="sub"><strong>Reach is the containment, and it holds only under two conditions.</strong>
+<strong>Roots must stay diverse</strong> &mdash; if most readers root on one popular enclave its arbitrator is
+canonical in all but name, which is the monoculture problem measured elsewhere on this inquiry, and it is
+watched by a single number: the share of readers rooted on any one enclave. And <strong>exit must stay
+cheap</strong> &mdash; a dictator's leverage is the cost of leaving &mdash; which mostly holds here already,
+because standing is computed at read time from each reader's own chosen roots and nothing is ever deleted, so
+recognition earned outside an enclave survives leaving it. The one piece still missing is a succession rule
+so that splitting a group <em>divides</em> its weight rather than losing it.</p>
+<p><strong>The decision taken: arbitration is an option, not a dependency.</strong> The safeguards do not
+need a judge, because the default already works per reader &mdash; a false report costs the reporter only in
+the eyes of readers who themselves judge it false. Arbitration becomes something a community may adopt for
+itself, bounded by opt-in, weight-only rulings, portable standing and a watch on root concentration &mdash;
+never a seat at the protocol. <strong>The same refusal that leaves no built judge is what keeps a
+volunteered one from ruling anyone who did not ask for it.</strong></p>
+
 </main>
 </body>
 </html>
