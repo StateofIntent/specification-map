@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theory of Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5F2; --paper-2:#EFEBE6; --band:#E8E3DC;
+  --ink:#241F33; --ink-2:#5A5370; --rule:#CFC7BC;
+  --haem:#4A3C86; --eosin:#B4485F; --verdigris:#1F6F62; --amber:#9A6514;
+  --font-d:"Spectral",Georgia,serif;
+  --font-b:"IBM Plex Sans",system-ui,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}}
+:root[data-theme="dark"]{
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-b); font-size:16px; line-height:1.62;
+  padding:2.6rem 16px 5rem;
+}
+main{max-width:860px;margin:0 auto}
+h1{font-family:var(--font-d);font-size:clamp(2rem,5.2vw,3rem);line-height:1.1;margin:0 0 .5rem;font-weight:600;letter-spacing:-.01em}
+h2{font-family:var(--font-d);font-size:clamp(1.3rem,3.2vw,1.72rem);font-weight:600;margin:3rem 0 .3rem;line-height:1.2}
+h3{font-family:var(--font-m);font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:2rem 0 .4rem}
+p{margin:.8rem 0}
+.thesis{font-family:var(--font-d);font-size:1.12rem;line-height:1.55;color:var(--ink-2)}
+.sub{color:var(--ink-2);font-size:.95rem;margin-top:.2rem}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-family:var(--font-m);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule)}
+strong{color:var(--haem)}
+em{font-style:italic}
+code,.m{font-family:var(--font-m);font-size:.86em}
+blockquote{
+  margin:1.3rem 0; padding:1rem 1.15rem; background:var(--paper-2);
+  border-left:3px solid var(--haem); border-radius:0 3px 3px 0;
+  font-family:var(--font-d); font-size:1.04rem; line-height:1.5;
+}
+blockquote p{margin:.45rem 0}
+blockquote p:first-child{margin-top:0} blockquote p:last-child{margin-bottom:0}
+.tw{overflow-x:auto;margin:1.1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.52rem .62rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--font-m);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+.grid2{display:grid;gap:1.05rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin-top:1.1rem}
+.card{border:1px solid var(--rule);border-radius:3px;padding:.95rem 1rem;background:var(--paper-2);min-width:0}
+.card h4{font-family:var(--font-m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .4rem;font-weight:500}
+.card p{margin:0;font-size:.89rem}
+.fig{margin:1.5rem 0;border:1px solid var(--rule);border-radius:3px;background:var(--paper-2);padding:.6rem;overflow-x:auto}
+.fig svg{display:block;min-width:720px;width:100%;height:auto}
+.cap{font-size:.82rem;color:var(--ink-2);margin:.5rem .3rem 0;font-family:var(--font-b)}
+ol,ul{margin:.8rem 0;padding-left:1.3rem}
+li{margin:.4rem 0}
+.chain{counter-reset:c;list-style:none;padding:0;margin:1.1rem 0}
+.chain li{counter-increment:c;display:grid;grid-template-columns:2.1rem 1fr;gap:.7rem;padding:.5rem .5rem;border-bottom:1px solid var(--rule)}
+.chain li::before{content:"(" counter(c,lower-roman) ")";font-family:var(--font-m);font-size:.72rem;color:var(--ink-2);padding-top:.2rem}
+.ok{color:var(--verdigris);font-weight:600}
+.no{color:var(--eosin);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+a{color:var(--haem);text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-bottom-color:var(--haem)}
+.eyebrow{font-family:var(--font-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .55rem}
+.eyebrow a{border-bottom:none}
+.eyebrow a:hover{border-bottom:1px solid var(--haem)}
+/* SITE NAV. Two pages, so each one needs a persistent way to reach the other —
+   an inline pointer in the prose is not a navigation affordance, and until this
+   existed a reader who scrolled past the header had no way back. Pills rather
+   than a bar: at 1180px a full-width bar reads as chrome the rest of the page
+   does not have, and these sit on the same baseline as the eyebrow. The current
+   page is rendered as a non-link with aria-current, so the control says where
+   you are as well as where you can go. */
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:1.1rem 0 .2rem;margin:0}
+.nav a,.nav span{font-family:var(--font-m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.4rem .7rem;border:1px solid var(--rule);border-radius:999px;text-decoration:none;line-height:1}
+.nav a{color:var(--ink-2);background:transparent}
+.nav a:hover{color:var(--haem);border-color:var(--haem)}
+.nav [aria-current="page"]{color:var(--paper);background:var(--haem);border-color:var(--haem)}
+.nav .sep{border:none;padding:0 .15rem;color:var(--ink-2);letter-spacing:0}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-2)}
+</style>
+</head>
+
+<body>
+<main>
+
+<nav class="nav" aria-label="Pages"><a href="./">Specification Map</a><a href="the-object.html">The Object</a><span aria-current="page">Theory of Mind</span></nav>
+
+<header>
+  <p class="eyebrow">The Reference&ndash;Gate&ndash;Menu theory</p>
+  <h1>Theory of Mind</h1>
+  <p class="thesis">The same frame that says a body cannot hold its own length-reference says, turned on the mind, four things at once: <strong>perception is reading a reference, awareness is a gate, qualia are entries in a menu, and the field is bounded by no-closed-reference.</strong> One metaphysical postulate is added, labelled, and shown to change no prediction.</p>
+  <div class="meta">
+    <span>Volume II &middot; Part 5A &middot; &sect;11.335&ndash;&sect;11.337</span>
+    <span>items 724&ndash;726, 733&ndash;734</span>
+    <span>9 December 2026</span>
+    <span>Quarantined &mdash; remedy 207</span>
+  </div>
+  <p class="sub"><strong>Quarantine, stated first.</strong> Everything here is <em>suggested-by</em> the frame, not <em>supported-by</em> a test run for it. The rows marked supported below rest on published findings named by the standard literature, not on experiments done here. Nothing in this page claims to solve the hard problem; it marks where the problem sits and stops.</p>
+</header>
+
+<h2>Four frame terms</h2>
+<p>The theory is assembled from pieces the rest of the work already carries. A reader arriving here first needs only these.</p>
+<div class="grid2">
+  <div class="card"><h4>Reference condition</h4><p>A reading <span class="m">R</span> of a target <span class="m">X</span> is valid only if it depends on everything else only through <span class="m">X</span>: <span class="m">I(X&rarr;R|W) &le; &epsilon;</span>. A reading written by its own source is contaminated.</p></div>
+  <div class="card"><h4>Reading disturbs; a gate decides rewriting</h4><p>Every read perturbs what is read (Lemma&nbsp;2*). Whether it <em>rewrites</em> depends on a gate &mdash; prediction error, salience, repair (Lemma&nbsp;4, item&nbsp;729 as amended).</p></div>
+  <div class="card"><h4>Menu and address</h4><p>Stable outcomes come from a discrete menu of forms &mdash; valleys in a landscape. A system stores a small <em>address</em> selecting one, not the form itself.</p></div>
+  <div class="card"><h4>No-closed-reference</h4><p>No system can hold a complete, locally readable reference for itself. Every look inward disturbs what it looks at.</p></div>
+</div>
+
+<h2>The four-way distinction (&sect;11.335)</h2>
+<p>Prompted by the standard split &mdash; consciousness as the field of experience, awareness as access, perception as interpreting signals, qualia as the raw feels. The frame explains the <strong>structure and function</strong> of all four and says something new about two. It does not explain why any of it feels like something; that is marked as a limit, not stretched over.</p>
+<div class="tw"><table>
+<thead><tr><th>term</th><th>reading in the frame</th><th>what it explains</th></tr></thead>
+<tbody>
+<tr><td><strong>perception</strong></td><td>reading a reference: signals read as a reading of the world, valid only while <span class="m">I(X&rarr;R|W) &le; &epsilon;</span></td><td>hallucination, phosphenes, light in the mind's eye = <strong>reference contamination</strong>: an inner source read as external</td></tr>
+<tr><td><strong>awareness</strong></td><td>a <strong>gate</strong>: a reading changes what follows only when a gate opens</td><td>blindsight is the ordinary case &mdash; a read that steers behaviour without passing into the broadcast state</td></tr>
+<tr><td><strong>qualia</strong></td><td><strong>menu and address</strong>: discrete categories with fixed neighbour relations (red between orange and purple) = valleys in a menu; the system stores a small address into it</td><td>why qualia are hard to share &mdash; <strong>as in the happ, others can verify a signature, never the private key</strong>: relations are checkable, the intrinsic feel is not</td></tr>
+<tr><td><strong>consciousness (the field)</strong></td><td><strong>no-closed-reference</strong>: no complete self-reference; every look inward disturbs</td><td>self-models are always partial, introspection incomplete and reactive</td></tr>
+</tbody>
+</table></div>
+<p><strong>Where it stops.</strong> Why a gated, broadcast reading comes with a feel at all &mdash; the hard problem &mdash; is untouched. In the frame's own terms it belongs in the <strong>third bin</strong>: its location can be marked, but no model produces it.</p>
+
+<h2>The theory (&sect;11.337)</h2>
+<p>Built only from the pieces above plus one metaphysical postulate from the Russell&ndash;Eddington lineage, kept separate so it can be seen to change no prediction.</p>
+<blockquote><p><strong>Postulate R (labelled).</strong> Every physical event has a relational description &mdash; all physics can state &mdash; and an intrinsic nature. Experience is the intrinsic nature of broadcast events, seen from the system hosting them. <strong>Status:</strong> R adds no prediction. Remove it, as Dennett would, and every proposition below still stands &mdash; stated so the theory cannot borrow evidence for R from tests of the rest.</p></blockquote>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>proposition</th><th>existing evidence</th><th>status</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td><strong>Only relations can be shared.</strong> A swap of qualia goes undetected exactly when it preserves every relation of the quality space, so inverted spectra are detectable only where the space is asymmetric</td><td>colour space is asymmetric (yellow intrinsically lighter), limiting admissible inversions</td><td class="ok">supported in direction</td></tr>
+<tr><td>T2</td><td><strong>The self-model is partial and introspection disturbs it</strong>; reports of one's own reasons are partly reconstructed</td><td>Nisbett &amp; Wilson on self-report; choice blindness</td><td class="ok">supported</td></tr>
+<tr><td>T3</td><td><strong>Access and report dissociate</strong>: a gate can open for one subsystem without global broadcast &mdash; steering without reported experience</td><td>blindsight; masked priming</td><td class="ok">supported</td></tr>
+<tr><td>T4</td><td><strong>Hallucination rises with reference breakage</strong> (item 733)</td><td>Ganzfeld; Charles Bonnet after vision loss; dissociative drugs</td><td class="warn">supported in direction; graded law untested</td></tr>
+<tr><td>T5</td><td><strong>Quality spaces are menus</strong>: sharp boundaries, discrete categories, flattening under stronger perturbation (item 734)</td><td>categorical perception</td><td class="warn">partly; flattening untested</td></tr>
+<tr><td>T6</td><td><strong>One field per broadcast</strong>: unity because there is one gate-and-broadcast; split the broadcast, get two fields</td><td>split-brain studies (data disputed)</td><td class="no">contested</td></tr>
+</tbody>
+</table></div>
+<p><strong>Falsifiers.</strong> T1: a reported quality difference with no detectable relational counterpart. T2: introspective reports complete and unaffected by being made. T4: hallucination rates unchanged as input is reduced. T5: continuous, boundary-free perceptual reports. T6: one unified field with demonstrably separate broadcasts.</p>
+
+<h2>The happ, named at source</h2>
+<p>The qualia row is not an analogy reached for; it is the protocol's own mechanism read into the mind. A quale is shareable the way a claim in the happ is shareable: <strong>others can verify a signature, never the private key.</strong> The relations &mdash; this matches that, this is brighter than that &mdash; are public and checkable; the intrinsic feel is private and is not. That is a precise form of why qualia reports are unverifiable claims, and why the qualia-bundle problem is real. The same public-signature / private-key split the protocol's signed attributions and its key sigil already run on &mdash; one frame, read once in biology and once in software.</p>
+
+<h2>The lineage</h2>
+<p>The map is <strong>Russellian monism</strong> (metaphysics) with Block's access gate, predictive processing's reference account of perception (Friston, Clark, Seth), and Metzinger's partial self-model attached; Wittgenstein's beetle-in-the-box supplies the public/private split. <strong>Dennett's illusionism is this theory minus Postulate R</strong> &mdash; and that no test separates them is one of the theory's own findings. Descartes is the clear misfit. None solves the hard problem, nor does the frame; the Russellian reading explains why it cannot be solved from outside &mdash; physics only ever gives relations.</p>
+<p><strong>Two warnings inherited with the lineage.</strong> The <em>Newman objection</em>: pure structure is cheap, so &ldquo;it is all relations&rdquo; is empty without constraints &mdash; the frame's measured parameters and pre-registered tests are those constraints and must stay in place. The <em>combination problem</em>: how micro-events with an inside merge into one field is unexplained, and is placed by T6, not solved.</p>
+
+<footer>
+<p><strong>Provenance.</strong> Derived from <span class="m">ecm-synthesis-volume-II.md</span>, Part 5A / &sect;11.335&ndash;&sect;11.337 (the self-contained <span class="m">theory-of-mind.md</span>), read 9 December 2026. Textual and contemplative inputs are <em>suggested-by</em> under remedy 207; nothing here is matched to a test run for it. The practice model (&sect;11.312) and its predictions P1&ndash;P12 sit in the source; this page carries the theory they feed, not the physiology. Check against the source before citing &mdash; a derived artefact drifts silently, and the symptom is agreement with an older state rather than an error.</p>
+<p><a href="the-object.html">The Object &rarr;</a> &nbsp;&middot;&nbsp; <a href="./">Specification Map &rarr;</a></p>
+</footer>
+
+</main>
+</body>
+</html>
