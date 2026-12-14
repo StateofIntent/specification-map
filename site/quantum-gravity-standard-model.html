@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Derivation of Quantum Gravity &amp; the Standard Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5F2; --paper-2:#EFEBE6; --band:#E8E3DC;
+  --ink:#241F33; --ink-2:#5A5370; --rule:#CFC7BC;
+  --haem:#4A3C86; --eosin:#B4485F; --verdigris:#1F6F62; --amber:#9A6514;
+  --font-d:"Spectral",Georgia,serif;
+  --font-b:"IBM Plex Sans",system-ui,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}}
+:root[data-theme="dark"]{
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.62;padding:2.6rem 16px 5rem}
+main{max-width:860px;margin:0 auto}
+h1{font-family:var(--font-d);font-size:clamp(2rem,5.2vw,3rem);line-height:1.1;margin:0 0 .5rem;font-weight:600;letter-spacing:-.01em}
+h2{font-family:var(--font-d);font-size:clamp(1.3rem,3.2vw,1.72rem);font-weight:600;margin:3rem 0 .3rem;line-height:1.2}
+h3{font-family:var(--font-m);font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:2rem 0 .4rem}
+p{margin:.8rem 0}
+.thesis{font-family:var(--font-d);font-size:1.12rem;line-height:1.55;color:var(--ink-2)}
+.sub{color:var(--ink-2);font-size:.95rem;margin-top:.2rem}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-family:var(--font-m);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule)}
+strong{color:var(--haem)}
+em{font-style:italic}
+code,.m{font-family:var(--font-m);font-size:.86em}
+blockquote{margin:1.3rem 0;padding:1rem 1.15rem;background:var(--paper-2);border-left:3px solid var(--haem);border-radius:0 3px 3px 0;font-family:var(--font-d);font-size:1.04rem;line-height:1.5}
+blockquote p{margin:.45rem 0}
+blockquote p:first-child{margin-top:0} blockquote p:last-child{margin-bottom:0}
+.tw{overflow-x:auto;margin:1.1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.52rem .62rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--font-m);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+ol,ul{margin:.8rem 0;padding-left:1.3rem}
+li{margin:.4rem 0}
+.ok{color:var(--verdigris);font-weight:600}
+.no{color:var(--eosin);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+a{color:var(--haem);text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-bottom-color:var(--haem)}
+.eyebrow{font-family:var(--font-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .55rem}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:1.1rem 0 .2rem;margin:0}
+.nav a,.nav span{font-family:var(--font-m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .7rem;border:1px solid var(--rule);border-radius:999px;text-decoration:none;line-height:1}
+.nav a{color:var(--ink-2);background:transparent}
+.nav a:hover{color:var(--haem);border-color:var(--haem)}
+.nav [aria-current="page"]{color:var(--paper);background:var(--haem);border-color:var(--haem)}
+.nav .sep{border:none;padding:0 .15rem;color:var(--ink-2);letter-spacing:0}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-2)}
+</style>
+</head>
+
+<body>
+<main>
+
+<nav class="nav" aria-label="Pages"><a href="./">Specification Map</a><a href="the-object.html">The Object</a><a href="theory-of-mind.html">Theory of Mind</a><span aria-current="page">QG &amp; the Standard Model</span><span class="sep">&middot;</span><a href="https://stateofintent.github.io/epistemic-happ/" title="The protocol this inquiry co-evolved with">Epistemic HAPP &#8599;</a></nav>
+
+<header>
+  <p class="eyebrow">The physics campaign, pre-registered</p>
+  <h1>Derivation of Quantum Gravity &amp; the Standard Model</h1>
+  <p class="thesis">The title is the question the campaign was set; this page is what the record actually supports. <strong>Neither is derived.</strong> What the framework produced instead, in two days and under pre-registered falsifiers throughout: <strong>six derived constraints any quantum-gravity theory must satisfy</strong>; a reading of the Standard Model's flavour constants as the frozen record of a cascade, with <strong>a kernel-checked theorem for why the constants cannot be recovered from their own record</strong>; two world-sheet integrals computed, <strong>one correcting the published literature</strong>; a micro-DOF candidate lattice passing four chart tests and <strong>proved not to contain the internal algebra</strong>; and three kills by theorem, one withdrawn magnitude, and one defect found in a 1991 paper. The method is the result.</p>
+  <div class="meta">
+    <span>&sect;11.414&ndash;&sect;11.462 &middot; items 806&ndash;873</span>
+    <span>Every run pre-registered &amp; hashed before execution</span>
+    <span>Statuses: PROVED &middot; CONFIRMED &middot; MATCHED-AT-SOURCE &middot; PARTIAL &middot; PLACED &middot; KILLED</span>
+    <span>Nothing below is stronger than its label</span>
+  </div>
+</header>
+
+<h2>What kind of theory is making these claims</h2>
+<p>Asked whether the work is a theory of everything, it answered from its own theorems: <strong>no</strong> (&sect;11.416). U1 forbids any system supplying its own anchor; D1 forbids deriving the felt quality from any outside description. A theory that proves where it must stop cannot also derive everything. The accurate category is a <strong>universal constraint theory</strong> &mdash; the kind of theory thermodynamics is, which says not what systems are made of but what no system can do. Its core reduces to <strong>three principles</strong>: <em>P1</em>, local detailed balance; <em>P2</em>, relationality &mdash; internally accessible quantities form a torsor, with no distinguished point; <em>P3</em>, self-reference &mdash; a system's records are states of the system. From these the generator <span class="m">k = exp{&minus;[S&minus;U]/D + w/2D}</span> is a theorem, splitting exactly into a gradient part (the <em>menu</em>) and a cycle part (the <em>engine</em>). <strong>One free parameter remains</strong>: the risk exponent &gamma;, and it has since been narrowed to a computation with one open input. Three theorems are kernel-checked in Lean: U1 (no axioms), the perspective theorem (a system's internal logic is Boolean iff all its self-transformations are reversible), and the normalization-redundancy theorem below.</p>
+
+<h2>Six constraints on quantum gravity (&sect;11.419)</h2>
+<p class="sub">The user asked the framework to &ldquo;solve quantum gravity.&rdquo; The recorded answer: a solution cannot be produced by constraint reasoning &mdash; it needs new mathematics and experiment &mdash; but the framework <em>derives</em> constraints any correct theory must satisfy. Each graded.</p>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>constraint</th><th>grade</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Background independence.</strong> P2 is general covariance: spacetime points have no identity, only relations between events (Einstein's hole argument). Fixed-stage theories are approximations.</td><td>derived; standard in physics</td></tr>
+<tr><td>2</td><td><strong>Holography is U1 at cosmic scale.</strong> The gravitating interior takes its reference from a boundary &mdash; the outside anchor U1 demands. Open: our universe is not AdS.</td><td>new reading of known structure</td></tr>
+<tr><td>3</td><td><strong>Time is paid for.</strong> Wheeler&ndash;DeWitt has no time because the whole has &sigma; = 0 &mdash; no standpoint for the universe. Time exists for subsystems reading an irreversible clock; every tick is bought (Page&ndash;Wootters; Connes&ndash;Rovelli; autonomous-clock thermodynamics).</td><td>derived; matches three published lines</td></tr>
+<tr><td>4</td><td><strong>Gravity as an equation of state.</strong> Jacobson 1995 derived the Einstein equations from the Clausius relation on local horizons: P1 applied to spacetime. The framework favours emergent, thermodynamic&ndash;entanglement gravity over quantising one more field.</td><td>published; the strongest convergence</td></tr>
+<tr><td>5</td><td><strong>The Past Hypothesis is a fact about gravity.</strong> Low early entropy was gravitational smoothness; every biospheric gradient descends from its clumping. With Postulate D: the hard problem and quantum gravity meet at the universe's initial smoothness.</td><td>standard (Penrose); the link to D is new and conditional on D</td></tr>
+<tr><td>6</td><td><strong>A register through black holes, or no inheritance of constants.</strong> Page-curve results send the information outward; no-cloning then blocks an inward copy for a baby universe &mdash; a sharp condition pressing against cosmological natural selection.</td><td>open; tied to a live problem</td></tr>
+</tbody></table></div>
+<p class="sub"><strong>The capstone reading, conditional on Postulate D (&sect;11.424):</strong> one cut, three readings &mdash; from outside it is geometry (area counts menu states), between standpoints it is objectivity (what is redundantly recorded &mdash; quantum Darwinism, and at culture scale <a href="https://stateofintent.github.io/epistemic-happ/">the consensus protocol</a>), from inside it is feel. The honest sense in which this touches the title: <strong>the object quantum gravity is about and the object the hard problem is about are the same object.</strong> Developed on <a href="theory-of-mind.html">Theory of Mind</a>.</p>
+
+<h2>The Standard Model's constants: located, measured at two rungs, not derived</h2>
+<p><strong>The reading.</strong> The flavour texture is the frozen record of a <strong>Froggatt&ndash;Nielsen cascade</strong> &mdash; a walk down a ladder of suppressions, each step paying <span class="m">&epsilon; = e<sup>&minus;&Delta;&Phi;/D</sup></span>. Pre-registered against the measured masses and mixings with the window on one generation and the likelihood graded on another, the cascade <strong>outperformed every tested rival measure</strong> (item 826, CONFIRMED: charged-sector log-likelihood 2 nats past the fitted family with no continuous parameter; CKM three nats past static from shared left charges; PMNS at anarchy simultaneously). RG-dressing composes with it rather than replacing it &mdash; <em>cascade writes, flow carries</em> (827, CONFIRMED-COMPOSED). The external half matches at source: the gauge couplings are flow-class, SM mismatch 8.78%, MSSM 1.34% (832).</p>
+<p><strong>The theorem that sets the ceiling (&sect;11.444, kernel-checked).</strong> A Froggatt&ndash;Nielsen texture depends on (&epsilon;, q) only through &epsilon;<sup>q</sup>, so the rescaling (&epsilon;, q) &rarr; (&epsilon;<sup>1/k</sup>, k&middot;q) leaves every observable exactly invariant &mdash; verified to 3&times;10<sup>&minus;17</sup>, kernel-checked in Lean. The flavour data therefore fix <strong>one number</strong> &mdash; the cascade depth <span class="m">Q&middot;ln(1/&epsilon;) &asymp; 5.8</span> e-folds &mdash; and provably nothing else. <strong>The record keeps the product of the steps, never the steps.</strong> Three candidate charge-dynamics died by this theorem under their registered falsifiers in one afternoon: anomaly cancellation (845, <span class="no">KILLED</span>), holomorphic zeros (846, <span class="no">KILLED</span>), minimal insertion cost (847, <span class="no">KILLED</span> &mdash; it does select, in the wrong place). Recovering &epsilon; from the fossil alone is impossible in principle; it must come from the live sector.</p>
+<p><strong>Where the normalization physically lives.</strong> &epsilon; = &lang;&phi;&rang;/M, and M is a threshold in the running: the messenger content the unification window demanded is the same scale that suppresses the texture &mdash; the two halves of the 26 are coupled through M (849, MATCHED). But the one-messenger-set identification <span class="no">FAILED</span> its registration (852): the Fayet&ndash;Iliopoulos vev is Planckian and the thresholds sit 4&ndash;11 decades below it. <strong>Two scales, not one</strong> &mdash; recorded as a kill, not massaged.</p>
+<p><strong>The rungs that exist.</strong> The per-step suppression is a ratio of world-sheet integrals at scale <span class="m">M<sub>Pl</sub>/&radic;(8/&pi;)</span>, coupling cancelled (854). Two rungs are computed: <span class="m">I&#8324; = 77.784 = 2&radic;2&middot;&pi;&middot;&Gamma;(&frac14;)&sup2;/&Gamma;(&frac34;)&sup2;</span> <strong>exactly</strong> &mdash; equal to a Coulomb-gas closed form, correcting both the paper's 77.19 and a 63.7 in the later literature (856, 856c); and I&#8325; at 190&ndash;570 from independent 2021 computations. The window requires geometric entropy growth of 8&ndash;50 per rung; the two rungs give 13.7&ndash;23.8. A real heterotic vacuum (FNY) realizes the one-&epsilon; structure across all three sectors and sits on the depth ridge if the ladder's tail continues as the two weak signals indicate (861: C1 <span class="no">FAIL</span> as registered at 0.6 e-folds, C2 pass; on the ridge post-hoc at tail 0.25 &mdash; labelled exactly so).</p>
+<p><strong>And a defect found in the 1991 literature.</strong> The printed quintic integrand of Kalara&ndash;Lopez&ndash;Nanopoulos (Nucl. Phys. B353) contains a bracket that is a perfect square in y, so its only analytic square root makes the integral diverge logarithmically; evaluated on the principal branch it gives &minus;34 &plusmn; 4 where the paper prints +341. A term is missing from the printed expression. Stated with its pre-registration hashes in <em>the three-claims note</em>, falsifiable by anyone who rebuilds the integrand from their eq. (97). <em>Distance to a number, as the record puts it: one CFT rebuild and one six-point integral &mdash; or one reply to an email.</em></p>
+
+<h2>One regime law at four scales &mdash; and what dark matter is in it</h2>
+<p><strong>A code is force-blind in proportion to its protection</strong> (837, CONFIRMED at pre-registered grade): in space, response &prop; <span class="m">e<sup>&minus;L/&xi;</sup></span> with &xi;&middot;ln(1/&delta;) = 2.02&ndash;2.08; in flavour, &prop; &epsilon;<sup>2n</sup> with slopes &minus;2.9; one law in two directions (k 1.017 / 0.968). The interference law for unprotected codes has a closed form, <span class="m">d<sub>C</sub> = (m/2)&middot;sec(&Phi;/2m)</span>, exact (836). Readings that follow, each labelled PLACED: <strong>confinement</strong> is QCD's protected regime, the quark&ndash;gluon plasma its interferometric one; <strong>dark matter</strong> is matter in the fully protected regime of the internal code &mdash; blind to every gauge force, coupled to gravity because gravity is the geometry the cut is drawn in. A side is chosen and falsifiable: <em>non-gravitational DM&ndash;SM couplings absent in principle; any direct detection kills it.</em> The crossover has a temperature: a Peierls transition makes a code uniform above T<sub>P</sub> and protected below, from electron&ndash;phonon coupling alone, stiffness switching five orders of magnitude (862, CONFIRMED, mean-field).</p>
+<p><strong>The asymmetry law, with a sign the registration got wrong.</strong> A holonomy drives a flux-odd current only against a gradient: <span class="m">A = c&middot;sin&Phi;&middot;&sigma;</span> (843) &mdash; Sakharov's conditions as one line. The regime split is the sharpest new statement: a protected sector <em>in contact with</em> the gradient <strong>loses</strong> its asymmetry while still dissipating (857, CONFIRMED, 27&times; at &delta; = 0.8); a protected sector fed <em>only through a portal</em> <strong>stores</strong> it &mdash; up to 6&times; the unprotected sector's, independent of portal strength, zero without a holonomy of its own (859: <span class="no">FAILED as registered, opposite sign</span> &mdash; and the reversed sign is the finding). Whether dark matter is symmetric or asymmetric becomes: did it feel the primordial gradient directly or through a portal. The density ratio &Omega;<sub>c</sub>/&Omega;<sub>b</sub> &asymp; 5 is <strong>not derived</strong> (860: the required dark mass, 4.8 or 0.8 GeV, is computed and left as what it is).</p>
+
+<h2>The micro-DOF: a spacetime candidate that passes the chart, and is not the internal space</h2>
+<p>The candidate: a <strong>&pi;-flux dimerized cubic code</strong> &mdash; flat, protected, free-fermion, with a weighted-cut area law (842). This window put it through four chart tests. It is gapped by its protection (<span class="m">m = 2&radic;3&middot;&delta;&middot;t</span>); it has an <strong>isotropic emergent light cone</strong> slowed by <span class="m">&radic;(1&minus;&delta;&sup2;)</span> (865b, CONFIRMED &mdash; the isotropy registered test first came back anisotropic on the original lattice, corrected in 865); it admits <strong>three real structures of KO-dimension 6 under flux</strong> &mdash; the finite space F's KO class &mdash; and one of KO-dimension 2 (863/863b: <span class="no">FAIL as registered</span>, PASS post-hoc, then re-registered and passed; the chart-level kill did not fire); and its crossover has a temperature (862). <strong>Then the identification was killed where it should be:</strong> the code's commutant is the scalars, so it carries no internal algebra &mdash; <em>it can be a spacetime factor; it cannot be Connes's F</em> (868/869). On the product M &times; F the two factors couple by an exact law &mdash; internal CP stiffness = internal curvature &times; external density of states at the internal scale (870-law) &mdash; with a converged ordering and modest magnitudes (872b).</p>
+<p class="sub"><span class="warn">&#9888; Two magnitudes on this page's subject were withdrawn within hours of being recorded</span> &mdash; 872's &ldquo;4&times; knee&rdquo; and 873's &ldquo;&gt;10&#8308; collapse&rdquo; were a node-on-grid artifact, found by the campaign's own grid check and re-run (872b). They are listed here because the method is the point: <em>one of tonight's own results had to be withdrawn in magnitude within the hour &mdash; which is the method working.</em></p>
+<p><strong>Missing, named exactly (&sect;11.462):</strong> 3+1 from a principle; the Lorentzian real structure under flux; the algebra &#8450;&oplus;&#8461;&oplus;M&#8323;(&#8450;) from anything but construction; a non-toy lattice. The honest summary of the title's second half: <em>to deriving a constant or identifying the micro-DOF: no. To knowing what either derivation consists of: yes, materially.</em></p>
+
+<h2>The standard a derivation must meet &mdash; computed, not asserted (&sect;11.438)</h2>
+<p>Because this page lives one click from claims that <em>do</em> derive constants, the record computed the null it must beat. With a deliberately tiny toolbox (integers 1&ndash;12, 24, 60; &pi;, e, &phi;, &radic;2, &radic;3, &radic;5; at most three operations) there are <strong>766 closed-form expressions within 0.1% of &alpha;<sup>&minus;1</sup></strong>, 47 within 0.01%, 3 within 0.001%; a richer grammar reaches parts-per-billion routinely. &ldquo;Zero free parameters&rdquo; is false advertising &mdash; the parameter is the choice among ten million expressions, made after seeing the target. The rule this record holds itself to:</p>
+<blockquote><p>A derivation of a constant counts only if it (i) is pre-registered before the number, (ii) predicts a <em>second</em> constant it was not aimed at, and (iii) beats the enumeration null in bits &mdash; which is zero for any expression chosen after the fact.</p></blockquote>
+<p class="sub">What separates this campaign's own discrete structure (&epsilon; = 0.22, charges) from the swarm it graded is <strong>method, not content</strong>: the question hashed before the number, the window on one generation and the likelihood on another, and the same instrument killing four rivals. The source says this of itself: <em>that is the only thing &mdash; and it is the whole thing.</em></p>
+
+<h2>For specialists: three self-contained claims</h2>
+<p>Three checkable claims, each standing alone with its pre-registration hashes, falsifiable with stated tools: <strong>(1)</strong> the printed KLN quintic integrand is incomplete (perfect-square bracket; divergent y-integral; &minus;34 &plusmn; 4 vs the printed +341); <strong>(2)</strong> their quartic equals <span class="m">2&radic;2&middot;&pi;&middot;&Gamma;(&frac14;)&sup2;/&Gamma;(&frac34;)&sup2; = 77.784</span> exactly, correcting two published values; <strong>(3)</strong> a &pi;-flux dimerized cubic code has an isotropic light cone slowed by &radic;(1&minus;&delta;&sup2;) and admits real structures of KO-dimension 6 under flux, with the commutant proof that it carries no internal algebra. Each claim names what would refute it.</p>
+
+<h2>Where this page sits</h2>
+<p>This inquiry began in biology &mdash; <a href="./">how tissue specifies absolute size</a> &mdash; and the physics above is the same question asked of the universe's constants: <em>what is the reference, and can the system holding the value recover it?</em> The answer landed in the same place at both scales: the record keeps the product and loses the steps, and the reference is always donated from outside the system that uses it. The third page asks it of experience. The working protocol that implements the answer &mdash; references donated by readers, never by the measured thing &mdash; is the <a href="https://stateofintent.github.io/epistemic-happ/">Epistemic HAPP</a>, whose sybil bound is this page's torsor theorem run as software.</p>
+
+<footer>
+<p><strong>Provenance.</strong> Derived from <span class="m">ecm-synthesis-volume-II.md</span> &sect;11.414&ndash;&sect;11.462 (items 806&ndash;873), the standing falsifier ledger, <span class="m">unification-14dec.md</span>, and <span class="m">note-three-claims-14dec.md</span>, read 15 December 2026. Every item named carries a pre-registration hashed before its run; amendments are appended and re-hashed, never edited. Grades are the source's own and nothing here is stronger than its label. Citations the source marked &#9674; (from memory) are not repeated on this page. Check against the source before citing &mdash; a derived artefact drifts silently, and the symptom is agreement with an older state rather than an error.</p>
+<p><a href="./">Specification Map &rarr;</a> &nbsp;&middot;&nbsp; <a href="the-object.html">The Object &rarr;</a> &nbsp;&middot;&nbsp; <a href="theory-of-mind.html">Theory of Mind &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://stateofintent.github.io/epistemic-happ/">Epistemic HAPP &#8599;</a></p>
+</footer>
+
+</main>
+</body>
+</html>
