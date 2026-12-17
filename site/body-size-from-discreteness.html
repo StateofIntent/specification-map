@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Body Size as a Readout of Spacetime Discreteness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5F2; --paper-2:#EFEBE6; --band:#E8E3DC;
+  --ink:#241F33; --ink-2:#5A5370; --rule:#CFC7BC;
+  --haem:#4A3C86; --eosin:#B4485F; --verdigris:#1F6F62; --amber:#9A6514;
+  --font-d:"Spectral",Georgia,serif;
+  --font-b:"IBM Plex Sans",system-ui,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}}
+:root[data-theme="dark"]{
+  --paper:#15131C; --paper-2:#1D1A26; --band:#232030;
+  --ink:#EBE7F2; --ink-2:#A79FBC; --rule:#39344A;
+  --haem:#A99BE8; --eosin:#E8899C; --verdigris:#5FC2AF; --amber:#D9A24E;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.62;padding:2.6rem 16px 5rem}
+main{max-width:860px;margin:0 auto}
+h1{font-family:var(--font-d);font-size:clamp(2rem,5.2vw,3rem);line-height:1.1;margin:0 0 .5rem;font-weight:600;letter-spacing:-.01em}
+h2{font-family:var(--font-d);font-size:clamp(1.3rem,3.2vw,1.72rem);font-weight:600;margin:3rem 0 .3rem;line-height:1.2}
+h3{font-family:var(--font-m);font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin:2rem 0 .4rem}
+p{margin:.8rem 0}
+.thesis{font-family:var(--font-d);font-size:1.12rem;line-height:1.55;color:var(--ink-2)}
+.sub{color:var(--ink-2);font-size:.95rem;margin-top:.2rem}
+.meta{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-family:var(--font-m);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:1.1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule)}
+strong{color:var(--haem)}
+em{font-style:italic}
+code,.m{font-family:var(--font-m);font-size:.86em}
+blockquote{margin:1.3rem 0;padding:1rem 1.15rem;background:var(--paper-2);border-left:3px solid var(--haem);border-radius:0 3px 3px 0;font-family:var(--font-d);font-size:1.04rem;line-height:1.5}
+blockquote p{margin:.45rem 0}
+blockquote p:first-child{margin-top:0} blockquote p:last-child{margin-bottom:0}
+.tw{overflow-x:auto;margin:1.1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.52rem .62rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--font-m);font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+ol,ul{margin:.8rem 0;padding-left:1.3rem}
+li{margin:.4rem 0}
+.ok{color:var(--verdigris);font-weight:600}
+.no{color:var(--eosin);font-weight:600}
+.warn{color:var(--amber);font-weight:600}
+a{color:var(--haem);text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-bottom-color:var(--haem)}
+.eyebrow{font-family:var(--font-m);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .55rem}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:1.1rem 0 .2rem;margin:0}
+.nav a,.nav span{font-family:var(--font-m);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .7rem;border:1px solid var(--rule);border-radius:999px;text-decoration:none;line-height:1}
+.nav a{color:var(--ink-2);background:transparent}
+.nav a:hover{color:var(--haem);border-color:var(--haem)}
+.nav [aria-current="page"]{color:var(--paper);background:var(--haem);border-color:var(--haem)}
+.nav .sep{border:none;padding:0 .15rem;color:var(--ink-2);letter-spacing:0}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--rule);font-size:.84rem;color:var(--ink-2)}
+</style>
+</head>
+
+<body>
+<main>
+
+<nav class="nav" aria-label="Pages"><a href="./">Specification Map</a><a href="the-object.html">The Object</a><a href="theory-of-mind.html">Theory of Mind</a><a href="quantum-gravity-standard-model.html">QG &amp; the Standard Model</a><span aria-current="page">Body Size &amp; Discreteness</span><span class="sep">&middot;</span><a href="https://stateofintent.github.io/epistemic-happ/" title="The protocol this inquiry co-evolved with">Epistemic HAPP &#8599;</a></nav>
+
+<header>
+  <p class="eyebrow">The physics&ndash;biology bridge</p>
+  <h1>Body size as a readout of spacetime discreteness</h1>
+  <p class="thesis">If spacetime is a causal set with discreteness length <span class="m">&#8467;</span>, then Newton's constant scales as <span class="m">G &prop; &#8467;&sup2;</span>. The largest body that can be built from molecules on its home planet scales as <span class="m">G<sup>&minus;1/4</sup></span>. So body size scales as <strong><span class="m">&#8467;<sup>&minus;1/2</sup></span></strong>: <strong>our size is a square-root readout of the discreteness scale, carried by gravity.</strong></p>
+  <div class="meta">
+    <span>cosmo-sims items 1203&ndash;1206, 1214, 1218</span>
+    <span>Status: derived chain &mdash; one step rests on an unconfirmed model</span>
+    <span>Not an independent measurement of &#8467;</span>
+  </div>
+</header>
+
+<h2>The chain</h2>
+<ol>
+<li><strong>Discreteness sets <em>G</em>.</strong> In the causal-set model the regulated non-local action acts on long-wavelength gravitons as <span class="m">168.3&middot;(&#9633; &minus; &frac12;R)</span> in units of <span class="m">&#8467;</span>. This is the Einstein term with <em>exactly</em> the same normalisation as the scalar operator &mdash; ratio 1.000000000. Matching it to general relativity gives <span class="m">G &prop; &#8467;&sup2;</span>.</li>
+<li><strong><em>G</em> sets body size.</strong> Press (1980) asked how large an animal made of complex molecules can be without breaking when it falls on a planet that can hold an atmosphere. He found <span class="m">L ~ a&#8320;(&alpha;/&alpha;<sub>G</sub>)<sup>1/4</sup></span>, with <span class="m">a&#8320;</span> the Bohr radius, &alpha; the fine-structure constant and <span class="m">&alpha;<sub>G</sub> = Gm<sub>p</sub>&sup2;/&#8463;c</span>. With current values this is <strong>5.6 cm</strong>; Page (2007) refines the falling argument and gets about <strong>3.6 m</strong>. <em>The scaling with G is the same either way</em> &mdash; which is the part this page uses.</li>
+<li><strong>Put together:</strong> <span class="m">&alpha;<sub>G</sub> &prop; &#8467;&sup2;</span>, so <span class="m">L &prop; &#8467;<sup>&minus;1/2</sup></span>.</li>
+</ol>
+
+<h2>The 2D analogy, which is more than a metaphor</h2>
+<p>Land animals live on a surface. They feel the third dimension mainly as one number: their weight. Our low-energy world likewise feels the micro-structure of spacetime mainly as one number, <em>G</em>. The reason this is not merely a figure of speech: <strong>we are surface-bound <em>because</em> gravity is weaker than electromagnetism</strong> by <span class="m">&alpha;/&alpha;<sub>G</sub> &asymp; 1.2&times;10<sup>36</sup></span> &mdash; and the fourth root of that same ratio is what sets how big we are.</p>
+
+<h2>What a body can and cannot read</h2>
+<div class="tw"><table>
+<thead><tr><th>constants</th><th>visible in body form?</th><th>through</th></tr></thead>
+<tbody>
+<tr><td>&alpha;, electron mass</td><td class="ok">Yes</td><td>atomic size, bond energies &mdash; all of chemistry</td></tr>
+<tr><td>up/down quark masses, strong coupling</td><td class="ok">Yes</td><td>proton mass, neutron&ndash;proton stability, the C, N, O nuclei</td></tr>
+<tr><td><em>G</em> (&harr; &#8467;)</td><td class="warn">Yes, weakly</td><td>size, via <span class="m">&alpha;<sub>G</sub><sup>&minus;1/4</sup></span></td></tr>
+<tr><td>heavy quarks, &mu;, &tau;, neutrino masses, mixing angles and phases, Higgs self-coupling, &Lambda;</td><td class="no">No</td><td>they shaped stellar and cosmic history, not anatomy</td></tr>
+</tbody></table></div>
+<p>So an organism resonates with about <strong>5 of the 26 constants</strong>, through roughly <strong>3 dimensionless combinations</strong> (&alpha;, <span class="m">m<sub>e</sub>/m<sub>p</sub></span>, <span class="m">&alpha;<sub>G</sub></span>). <strong>Biology alone cannot recover the rest</strong> &mdash; which is the same shape as this map's other results: a record keeps the product of its steps and loses the steps.</p>
+
+<h2>Status and falsifiers</h2>
+<ul>
+<li>Step 2 is standard order-of-magnitude physics &mdash; sound in scaling, with O(1) factors uncertain.</li>
+<li>Step 1 depends on the causal-set model. The Einstein-term normalisation is verified. <strong>The model still carries an open tension:</strong> stability needs <span class="m">&#8467; &gtrsim; 33&ndash;42</span> Planck lengths, while one cosmological-constant mechanism prefers about 4.</li>
+<li>⛔ <strong>Because <em>G</em> is measured, <span class="m">&#8467;</span> follows from <em>G</em>.</strong> Body size therefore <em>checks the chain's consistency</em>; it does not measure <span class="m">&#8467;</span> independently. Nothing on this page is a prediction of the discreteness scale.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>W. H. Press, &ldquo;Man's size in terms of fundamental constants,&rdquo; <em>Am. J. Phys.</em> <strong>48</strong>, 597 (1980).</li>
+<li>W. H. Press &amp; A. P. Lightman, &ldquo;Dependence of macrophysical phenomena on the values of the fundamental constants,&rdquo; <em>Phil. Trans. R. Soc. A</em> <strong>310</strong>, 323 (1983).</li>
+<li>D. N. Page, &ldquo;A minor modification of the arguments of Press and Lightman&hellip;&rdquo; (estimate &asymp; 3.6 m), arXiv:0708.0573.</li>
+<li>Vinh Dang, <span class="m">cosmo-sims</span> items 1203&ndash;1206, 1214, 1218 &mdash; pre-registered, hashes in the archive.</li>
+</ul>
+
+<footer>
+<p><strong>Provenance.</strong> Written from the research bundle of 18 December 2026 (<span class="m">specmap/body-size-from-discreteness.html</span>), restyled into this site's design system with its content preserved. The chain's second step is published literature; its first step is this campaign's own and is graded on <a href="quantum-gravity-standard-model.html">QG &amp; the Standard Model</a>. Check against the source before citing &mdash; a derived artefact drifts silently, and the symptom is agreement with an older state rather than an error.</p>
+</footer>
+
+</main>
+</body>
+</html>
